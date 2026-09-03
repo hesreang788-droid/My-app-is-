@@ -1,0 +1,6 @@
+{
+  "name": "ARDB Agriculture",
+  "description": "ARDB Agricultural Food Market, Foodstuff Purchases, Technical Support and Market Price Indices",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
