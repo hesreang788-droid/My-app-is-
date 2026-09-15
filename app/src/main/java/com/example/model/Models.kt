@@ -18,12 +18,19 @@ enum class ScreenRoute {
 }
 
 enum class FoodCategory(val khmerLabel: String, val englishLabel: String, val iconEmoji: String) {
-  ALL("ទាំងអស់", "All Products", "🛒"),
-  BEEF("សាច់គោខ្មែរ", "Khmer Fresh Beef", "🥩"),
-  POULTRY_PORK("សាច់ជ្រូក និងមាន់", "Pork & Chicken Cuts", "🍗"),
-  VEGETABLE("បន្លែ និងផ្លែឈើ", "Vegetables & Fruits", "🥬"),
-  RICE("អង្ករប្រណិត", "Fragrant Rice", "🍚"),
-  SEASONING("គ្រឿងទេស", "Seasoning & Groceries", "🧂")
+  SEASONING("គ្រឿងទេស (Ingredien-shop)", "Ingredien-shop", "🧂"),
+  POULTRY_PORK("សាច់មាន់ (Chicken)", "Chicken", "🍗"),
+  RICE("អង្ករ (Rice)", "Rice", "🍚"),
+  BEEF("សាច់គោ (Beef)", "Beef", "🥩"),
+  VEGETABLE("បន្លែ និងផ្លែឈើ", "Vegetable & Fruit", "🥬"),
+  SNACK("នំ", "Snacks & Pastries", "🍪"),
+  DRINK("ភេសជ្ជៈ", "Beverages", "🧃"),
+  NOODLE("មី", "Noodles", "🍜"),
+  CHOCOLATE("សូកូឡា", "Chocolate", "🍫"),
+  MEAT("ប្រហិត|សាច់", "Meat & Meatballs", "🥩"),
+  JELLY("ចាហួយ", "Jelly", "🍮"),
+  DRIED_FRUIT("ផ្លែឈើក្រៀម", "Dried Fruit", "🥭"),
+  ALL("ទាំងអស់", "All Products", "🛒")
 }
 
 data class FoodProduct(
@@ -41,7 +48,14 @@ data class FoodProduct(
   val descriptionKhmer: String,
   val officialMarketRefPriceKhr: Int? = null,
   val nutritionHighlights: String = "ស្រស់ធម្មជាតិ ១០០% គ្មានគីមីរក្សាទុក",
-  val minQty: Int = 1
+  val minQty: Int = 1,
+  val imageRes: Int? = null,
+  val customImageRes: Int? = imageRes,
+  val subCategory: String = "",
+  val packageSpec: String = "",
+  val isWholesaleCase: Boolean = false,
+  val caseUnits: Int = 1,
+  val brandBadge: String = "C&H"
 )
 
 data class CartItem(
@@ -58,7 +72,9 @@ data class OrderReceipt(
   val customerName: String,
   val paymentMethod: String,
   val orderDate: String,
-  val estimatedDelivery: String = "៣០ - ៤៥ នាទី"
+  val estimatedDelivery: String = "៣០ - ៤៥ នាទី",
+  val discountKhr: Int = 0,
+  val promoCodeApplied: String? = null
 )
 
 enum class PriceCategory(val khmerLabel: String, val englishLabel: String) {

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "ARDB Agriculture"
+rootProject.name = "Safe Khmer Vegetables"
 
 include(":app")

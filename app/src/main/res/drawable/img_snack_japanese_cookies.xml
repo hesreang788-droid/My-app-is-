@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="300dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300">
+    <!-- Corrugated Cardboard Box wholesale backdrop -->
+    <path
+        android:pathData="M0,0h300v300h-300z"
+        android:fillColor="#C29D68"/>
+    <path
+        android:pathData="M150,0v300 M0,150h300"
+        android:strokeColor="#A8824E"
+        android:strokeWidth="3"/>
+    <!-- Yellow Cookie Box 1 (Left) -->
+    <path
+        android:pathData="M25,50h75v210h-75z"
+        android:fillColor="#FBBF24"/>
+    <path
+        android:pathData="M30,55h65v35h-65z"
+        android:fillColor="#B45309"/>
+    <path
+        android:pathData="M35,110h55v75h-55z"
+        android:fillColor="#FDE68A"/>
+    <!-- Red Cookie Box 2 (Center) -->
+    <path
+        android:pathData="M110,45h80v215h-80z"
+        android:fillColor="#DC2626"/>
+    <path
+        android:pathData="M115,50h70v40h-70z"
+        android:fillColor="#7F1D1D"/>
+    <path
+        android:pathData="M120,110h60v85h-60z"
+        android:fillColor="#FEF3C7"/>
+    <!-- Blue Cookie Box 3 (Right) -->
+    <path
+        android:pathData="M200,50h75v210h-75z"
+        android:fillColor="#1D4ED8"/>
+    <path
+        android:pathData="M205,55h65v35h-65z"
+        android:fillColor="#1E3A8A"/>
+    <path
+        android:pathData="M210,110h55v75h-55z"
+        android:fillColor="#DBEAFE"/>
+    <!-- Biscuit textures inside windows -->
+    <path
+        android:pathData="M40,120h45v50h-45z M125,125h50v55h-50z M215,120h45v50h-45z"
+        android:fillColor="#F59E0B"/>
+    <path
+        android:pathData="M43,123h39v44h-39z M128,128h44v49h-44z M218,123h39v44h-39z"
+        android:fillColor="#FDE047"/>
+</vector>

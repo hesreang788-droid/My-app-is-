@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Warm Light Red -->
+    <path
+        android:fillColor="#FEF2F2"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Green Chili Left Background -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M38,36c0,-8 6,-14 6,-14s-2,10 2,12z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M38,36c-8,6 -12,24 -4,42c6,14 18,22 18,22c-2,-8 -6,-28 -2,-44c2,-8 0,-16 -12,-20z" />
+    <!-- Fresh Red Hot Chili Center -->
+    <!-- Chili Green Stem -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M66,24c-2,-8 8,-12 12,-16c-2,8 -4,12 -4,16z" />
+    <path
+        android:fillColor="#166534"
+        android:pathData="M60,26h14a2,2 0 0,1 2,2v4a2,2 0 0,1 -2,2h-14a2,2 0 0,1 -2,-2v-4a2,2 0 0,1 2,-2z" />
+    <!-- Chili Red Body Curved -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M62,32c10,2 16,14 14,28c-2,14 -10,32 -22,46c-2,2 -4,2 -4,-2c2,-12 4,-26 2,-42c-2,-18 2,-28 10,-30z" />
+    <!-- Chili Highlight -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M66,38c3,6 4,16 2,26c-2,10 -8,22 -14,30c1,-6 6,-18 8,-26c2,-8 1,-18 -2,-24c2,-3 4,-5 6,-6z" />
+    <!-- Pepper Corns / Kampot Pepper Clusters Bottom Right -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M86,76a5,5 0 1,1 0.1,0z M96,82a4.5,4.5 0 1,1 0.1,0z M84,88a4,4 0 1,1 0.1,0z M94,92a4.5,4.5 0 1,1 0.1,0z M102,86a3.5,3.5 0 1,1 0.1,0z" />
+</vector>

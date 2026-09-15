@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Soft Green -->
+    <path
+        android:fillColor="#F0FDF4"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Stems Bundle Base -->
+    <path
+        android:fillColor="#BBF7D0"
+        android:pathData="M48,84c2,12 8,24 12,28c4,-4 10,-16 12,-28z" />
+    <!-- Back Dark Green Leaves -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M38,52c-14,-14 -16,-34 2,-38c16,-4 26,12 24,30c-6,8 -18,12 -26,8z" />
+    <path
+        android:fillColor="#166534"
+        android:pathData="M78,54c14,-14 16,-34 -2,-38c-16,-4 -26,12 -24,30c6,8 18,12 26,8z" />
+    <!-- Center Big Lush Leaf -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M60,18c-18,0 -26,24 -20,48c4,16 14,24 20,24c6,0 16,-8 20,-24c6,-24 -2,-48 -20,-48z" />
+    <!-- Leaf Veins Ribs -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M59,30h2v54h-2z" />
+    <path
+        android:fillColor="#DCFCE7"
+        android:pathData="M54,42l6,4l-1,2l-6,-4z M60,46l6,-4l1,2l-6,4z M52,56l8,4l-1,2l-8,-4z M60,60l8,-4l1,2l-8,4z" />
+    <!-- Dew Drops (Sparkling freshness) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,36a3,3 0 1,1 0.1,0z M48,46a2,2 0 1,1 0.1,0z M72,66a2.5,2.5 0 1,1 0.1,0z" />
+</vector>

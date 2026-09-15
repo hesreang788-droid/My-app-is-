@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="300dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300">
+    <path
+        android:pathData="M0,0h300v300h-300z"
+        android:fillColor="#334155"/>
+    <!-- Yellow Crisp bag -->
+    <path
+        android:pathData="M70,40 L230,50 L220,250 L80,245 Z"
+        android:fillColor="#FBBF24"/>
+    <path
+        android:pathData="M70,40 L230,50 L228,70 L72,60 Z"
+        android:fillColor="#F59E0B"/>
+    <!-- Red circle logo -->
+    <path
+        android:pathData="M150,125 A35,35 0 1,0 150,55 A35,35 0 1,0 150,125 Z"
+        android:fillColor="#DC2626"/>
+    <path
+        android:pathData="M150,115 A25,25 0 1,0 150,65 A25,25 0 1,0 150,115 Z"
+        android:fillColor="#FEF08A"/>
+    <!-- Golden potato crisps -->
+    <path
+        android:pathData="M95,170 Q135,130 165,160 Q130,200 95,170 Z"
+        android:fillColor="#F59E0B"/>
+    <path
+        android:pathData="M140,165 Q185,135 210,175 Q165,210 140,165 Z"
+        android:fillColor="#FBBF24"/>
+    <path
+        android:pathData="M110,195 Q150,170 180,205 Q145,235 110,195 Z"
+        android:fillColor="#FDE047"/>
+</vector>

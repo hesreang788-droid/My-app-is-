@@ -1,9 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,45 +14,37 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.TrendingUp
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
+import com.example.model.UserSessionManager
 import com.example.ui.components.ArdbHomeTopBar
 import com.example.ui.components.FeatureNavCard
 import com.example.ui.components.FourShapesBadge
-import com.example.ui.components.RielCurrencyBadge
+import com.example.ui.components.PromoCodeBannerCard
 import com.example.ui.components.ShoppingBasketFoodBadge
 import com.example.ui.components.SproutInHandBadge
-import com.example.ui.theme.ArdbGreenContainer
+import com.example.ui.components.UserInformationBadge
 import com.example.ui.theme.ArdbGreenDark
 import com.example.ui.theme.ArdbGreenPrimary
 import com.example.ui.theme.CardAmberBg
@@ -66,37 +56,31 @@ import com.example.ui.theme.CardBlueIcon
 import com.example.ui.theme.CardGreenBg
 import com.example.ui.theme.CardGreenBorder
 import com.example.ui.theme.CardGreenIcon
-import kotlinx.coroutines.delay
 
 @Composable
 fun HomeScreen(
   onNavigateToFoodMarket: () -> Unit,
-  onNavigateToTechSupport: () -> Unit,
+  onNavigateToUserInformation: () -> Unit,
   onNavigateToOther: () -> Unit,
   onNotificationClick: () -> Unit,
   onSettingsClick: () -> Unit,
-  modifier: Modifier = Modifier
+  onLanguageToggle: (AppLanguage) -> Unit,
+  modifier: Modifier = Modifier,
+  onNavigateToTechSupport: () -> Unit = onNavigateToUserInformation
 ) {
+  val lang = LocalAppLanguage.current
   val scrollState = rememberScrollState()
-  var currentBannerIndex by remember { mutableIntStateOf(0) }
-
-  // Auto-advance banner indicator
-  LaunchedEffect(Unit) {
-    while (true) {
-      delay(4000)
-      currentBannerIndex = (currentBannerIndex + 1) % 4
-    }
-  }
 
   Scaffold(
     topBar = {
       ArdbHomeTopBar(
         onNotificationClick = onNotificationClick,
         onSettingsClick = onSettingsClick,
+        onLanguageToggle = onLanguageToggle,
         unreadNotifications = 2
       )
     },
-    containerColor = Color(0xFFFBFDFB),
+    containerColor = MaterialTheme.colorScheme.background,
     modifier = modifier.fillMaxSize()
   ) { innerPadding ->
     Column(
@@ -106,13 +90,12 @@ fun HomeScreen(
         .verticalScroll(scrollState),
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
-      // Top Hero Banner Section with Curved Agricultural Framing
+      // Top Promo & Coupon Card Section with Arched Header Background
       Box(
         modifier = Modifier
           .fillMaxWidth()
-          .height(180.dp)
       ) {
-        // Green top curve background behind the photo
+        // Green top curve background
         Box(
           modifier = Modifier
             .fillMaxWidth()
@@ -123,97 +106,96 @@ fun HomeScreen(
             )
         )
 
-        // Oval / Arched Hero Image Framing matching Screenshot 3
+        // Interactive Promo Code & Discount Card
+        PromoCodeBannerCard(
+          onNavigateToFoodMarket = onNavigateToFoodMarket,
+          modifier = Modifier.padding(top = 10.dp)
+        )
+      }
+
+      Spacer(modifier = Modifier.height(10.dp))
+
+      // User Account Greeting & PIN security indicator
+      val currentUser = UserSessionManager.getCurrentUser()
+      if (currentUser != null) {
         Surface(
           modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .height(155.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .border(2.5.dp, Color.White, RoundedCornerShape(24.dp)),
-          shadowElevation = 4.dp
+            .padding(horizontal = 16.dp, vertical = 2.dp)
+            .clickable { onSettingsClick() }
+            .testTag("home_user_greeting_bar"),
+          shape = RoundedCornerShape(12.dp),
+          color = Color(0xFFF1F5F9),
+          border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
         ) {
-          Box {
-            Image(
-              painter = painterResource(id = R.drawable.img_hero_agriculture_1788347625372),
-              contentDescription = "ARDB Agriculture Harvest & Support",
-              contentScale = ContentScale.Crop,
-              modifier = Modifier.fillMaxSize()
-            )
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              modifier = Modifier.weight(1f)
+            ) {
+              Icon(
+                imageVector = Icons.Default.AccountCircle,
+                contentDescription = null,
+                tint = ArdbGreenPrimary,
+                modifier = Modifier.size(20.dp)
+              )
+              Spacer(modifier = Modifier.width(8.dp))
+              Column {
+                Text(
+                  text = if (lang.isKhmer)
+                    "ជម្រាបសួរ, ${currentUser.name}"
+                  else
+                    "Welcome, ${currentUser.name}",
+                  fontSize = 12.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = Color(0xFF1E293B),
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                  text = "${currentUser.phone} • ${currentUser.role}",
+                  fontSize = 10.5.sp,
+                  color = Color(0xFF64748B),
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+              }
+            }
 
-            // Gradient overlay with informative caption
-            Box(
-              modifier = Modifier
-                .fillMaxSize()
-                .background(
-                  Brush.verticalGradient(
-                    colors = listOf(
-                      Color.Transparent,
-                      Color.Black.copy(alpha = 0.65f)
-                    ),
-                    startY = 100f
-                  )
-                ),
-              contentAlignment = Alignment.BottomStart
+            Surface(
+              shape = RoundedCornerShape(6.dp),
+              color = Color(0xFFE2E8F0),
+              modifier = Modifier.padding(start = 6.dp)
             ) {
               Row(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .padding(horizontal = 14.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically
               ) {
-                Column {
-                  Text(
-                    text = "កសិកម្ម និងការអភិវឌ្ឍជនបទ",
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
-                  )
-                  Text(
-                    text = "ព័ត៌មានតម្លៃទីផ្សារ និងបច្ចេកទេសកសិកម្មទាន់ហេតុការណ៍",
-                    color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 10.sp
-                  )
-                }
-
-                Surface(
-                  shape = RoundedCornerShape(12.dp),
-                  color = ArdbGreenPrimary.copy(alpha = 0.85f)
-                ) {
-                  Text(
-                    text = "បច្ចុប្បន្នភាព",
-                    color = Color.White,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                  )
-                }
+                Icon(
+                  imageVector = Icons.Default.Lock,
+                  contentDescription = null,
+                  tint = ArdbGreenPrimary,
+                  modifier = Modifier.size(12.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                  text = if (lang.isKhmer) "PIN: 1234" else "PIN: 1234",
+                  fontSize = 10.sp,
+                  fontWeight = FontWeight.SemiBold,
+                  color = Color(0xFF334155)
+                )
               }
             }
           }
         }
-      }
 
-      // Carousel Dots Indicator
-      Row(
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(top = 8.dp, bottom = 18.dp)
-      ) {
-        repeat(4) { index ->
-          val isSelected = index == currentBannerIndex
-          Box(
-            modifier = Modifier
-              .padding(horizontal = 3.dp)
-              .height(5.dp)
-              .width(if (isSelected) 18.dp else 6.dp)
-              .clip(RoundedCornerShape(3.dp))
-              .background(
-                if (isSelected) ArdbGreenPrimary else Color(0xFFCBD5E1)
-              )
-          )
-        }
+        Spacer(modifier = Modifier.height(6.dp))
       }
 
       // Market Flash Ticker
@@ -238,16 +220,21 @@ fun HomeScreen(
           )
           Spacer(modifier = Modifier.width(8.dp))
           Text(
-            text = "តម្លៃទីផ្សារថ្ងៃនេះ៖ សាច់គោ (សាច់ចំឡក) ៤៣,០០០៛/គ.ក (+2.38%) | សាច់ជ្រូកបីជាន់ ៣២,០០០៛/គ.ក",
+            text = if (lang.isKhmer)
+              "តម្លៃទីផ្សារថ្ងៃនេះ៖ សាច់គោ (សាច់ចំឡក) ៤៣,០០០៛/គ.ក (+2.38%) | សាច់ជ្រូកបីជាន់ ៣២,០០០៛/គ.ក"
+            else
+              "Today's Market Prices: Beef Tenderloin 43,000 KHR/kg (+2.38%) | Pork Belly 32,000 KHR/kg",
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
             color = ArdbGreenDark,
-            maxLines = 1
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
           )
         }
       }
 
-      Spacer(modifier = Modifier.height(14.dp))
+      Spacer(modifier = Modifier.height(16.dp))
 
       // Main Feature Cards (matching Screenshot 3 exactly)
       Column(
@@ -272,26 +259,26 @@ fun HomeScreen(
           testTag = "card_buy_food"
         )
 
-        // Card 2: Agricultural Technical Support (Light Green Background)
+        // Card 2: User Information / ព័ត៌មានអ្នកប្រើប្រាស់ (Light Green / Emerald Card)
         FeatureNavCard(
-          titleKhmer = "ជំនួយបច្ចេកទេស\nកសិកម្ម",
-          titleEnglish = "AGRICULTURAL\nTECHNICAL SUPPORT",
+          titleKhmer = "ព័ត៌មាន\nអ្នកប្រើប្រាស់",
+          titleEnglish = "MY INFORMATION\nUSER PROFILE",
           backgroundColor = CardGreenBg,
           borderColor = CardGreenBorder,
           iconContent = {
-            SproutInHandBadge(
+            UserInformationBadge(
               tintColor = CardGreenIcon,
               badgeSize = 48
             )
           },
-          onClick = onNavigateToTechSupport,
-          testTag = "card_tech_support"
+          onClick = onNavigateToUserInformation,
+          testTag = "card_user_information"
         )
 
-        // Card 3: Other (Warm Ivory Background)
+        // Card 3: Contact Us & Social Links - បន្លែខ្មែរសុវត្ថិភាព (Safe Khmer Vegetable)
         FeatureNavCard(
-          titleKhmer = "ផ្សេងៗ",
-          titleEnglish = "OTHER",
+          titleKhmer = "ទំនាក់ទំនង\nនិងបណ្តាញសង្គម",
+          titleEnglish = "CONTACT US &\nSOCIAL LINKS",
           backgroundColor = CardAmberBg,
           borderColor = CardAmberBorder,
           iconContent = {
@@ -301,7 +288,7 @@ fun HomeScreen(
             )
           },
           onClick = onNavigateToOther,
-          testTag = "card_other"
+          testTag = "card_contact_social"
         )
       }
 

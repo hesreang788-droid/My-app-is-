@@ -47,6 +47,8 @@ import com.example.ui.theme.ArdbGreenPrimary
 import com.example.ui.theme.CardAmberBg
 import com.example.ui.theme.CardAmberBorder
 import com.example.ui.theme.CardBlueBg
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
 import com.example.ui.theme.CardBlueBorder
 import com.example.ui.theme.CardGreenBg
 import com.example.ui.theme.CardGreenBorder
@@ -57,15 +59,19 @@ fun TechnicalSupportScreen(
   onSelectBusinessProjects: () -> Unit,
   onSelectTechDocs: () -> Unit,
   onSelectPestAndDisease: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   val scrollState = rememberScrollState()
 
   Scaffold(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = "ជំនួយបច្ចេកទេសកសិកម្ម",
-        onBackClick = onBackClick
+        titleEnglish = "Agri Technical Support",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),
@@ -106,7 +112,7 @@ fun TechnicalSupportScreen(
 
       // Title & Subtitle matching Screenshot 4
       Text(
-        text = "ជំនួយបច្ចេកទេសកសិកម្ម",
+        text = if (lang.isKhmer) "ជំនួយបច្ចេកទេសកសិកម្ម" else "Agri Technical Support",
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF1E293B),
@@ -114,7 +120,7 @@ fun TechnicalSupportScreen(
       )
 
       Text(
-        text = "AGRICULTURAL TECHNICAL\nSUPPORT",
+        text = if (lang.isKhmer) "AGRICULTURAL TECHNICAL\nSUPPORT" else "KNOWLEDGE & EXTENSION SERVICES",
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         color = Color(0xFF64748B),
@@ -265,6 +271,10 @@ fun SupportCategoryCard(
   modifier: Modifier = Modifier,
   testTag: String = ""
 ) {
+  val lang = LocalAppLanguage.current
+  val mainTitle = if (lang.isKhmer) titleKhmer else titleEnglish
+  val subTitle = if (lang.isKhmer) titleEnglish else titleKhmer
+
   Surface(
     modifier = modifier
       .fillMaxWidth()
@@ -291,14 +301,14 @@ fun SupportCategoryCard(
 
       Column(modifier = Modifier.weight(1f)) {
         Text(
-          text = titleKhmer,
+          text = mainTitle,
           fontSize = 18.sp,
           fontWeight = FontWeight.Bold,
           color = Color(0xFF1E293B),
           lineHeight = 24.sp
         )
         Text(
-          text = titleEnglish,
+          text = subTitle,
           fontSize = 12.sp,
           fontWeight = FontWeight.Medium,
           color = Color(0xFF475569)

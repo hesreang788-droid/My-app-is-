@@ -62,6 +62,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.ArdbData
 import com.example.model.AgriBusinessProject
 import com.example.model.AgriTechnicalDoc
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
 import com.example.model.PestDiseaseItem
 import com.example.ui.components.ArdbSubScreenTopBar
 import com.example.ui.theme.ArdbGreenContainer
@@ -75,8 +77,10 @@ import com.example.ui.theme.CardBlueBg
 @Composable
 fun AgriBusinessProjectsScreen(
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   var selectedProject by remember { mutableStateOf<AgriBusinessProject?>(null) }
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -84,7 +88,9 @@ fun AgriBusinessProjectsScreen(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = "គម្រោងអាជីវកម្មកសិកម្ម",
-        onBackClick = onBackClick
+        titleEnglish = "Agri-Business Projects",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),
@@ -305,8 +311,10 @@ fun AgriBusinessProjectsScreen(
 @Composable
 fun AgriTechDocsScreen(
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   var selectedDoc by remember { mutableStateOf<AgriTechnicalDoc?>(null) }
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
   val context = LocalContext.current
@@ -315,7 +323,9 @@ fun AgriTechDocsScreen(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = "ឯកសារបច្ចេកទេសកសិកម្ម",
-        onBackClick = onBackClick
+        titleEnglish = "Agri Technical Docs",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),
@@ -492,8 +502,10 @@ fun AgriTechDocsScreen(
 @Composable
 fun PestDiseaseScreen(
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   var searchQuery by remember { mutableStateOf("") }
   var selectedPest by remember { mutableStateOf<PestDiseaseItem?>(null) }
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -511,7 +523,9 @@ fun PestDiseaseScreen(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = "ជំងឺ-កត្តាចង្រៃ និងវិធីព្យាបាល",
-        onBackClick = onBackClick
+        titleEnglish = "Pests, Diseases & Remedies",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),

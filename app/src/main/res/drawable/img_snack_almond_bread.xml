@@ -1,0 +1,76 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="300dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300">
+    <!-- Store Background -->
+    <path
+        android:pathData="M0,0h300v300h-300z"
+        android:fillColor="#3E4A56"/>
+    <!-- Store Shelf blur -->
+    <path
+        android:pathData="M0,35h300v20h-300z"
+        android:fillColor="#2D3748"/>
+    <!-- Hand holding pouch -->
+    <path
+        android:pathData="M45,225 Q65,165 95,155 Q115,175 105,235 Q85,295 45,295 Z"
+        android:fillColor="#E2A684"/>
+    <!-- Pouch Body (Cream & Pale Green Almond Amenfood) -->
+    <path
+        android:pathData="M70,30 L235,40 L225,245 L80,240 Z"
+        android:fillColor="#F8FAFC"/>
+    <!-- Top Green Stripe -->
+    <path
+        android:pathData="M70,30 L235,40 L233,65 L72,55 Z"
+        android:fillColor="#84CC16"/>
+    <!-- Korean Typography header bar / Almond Amenfood area -->
+    <path
+        android:pathData="M80,85 L225,95 L223,130 L78,120 Z"
+        android:fillColor="#1E293B"/>
+    <path
+        android:pathData="M85,92 L220,102 L218,123 L83,113 Z"
+        android:fillColor="#FFFFFF"/>
+    <!-- Korean Title bar illustration -->
+    <path
+        android:pathData="M95,100h25v8h-25z M130,100h35v8h-35z M175,100h30v8h-30z"
+        android:fillColor="#0F172A"/>
+    <!-- Crisp baked bread with sliced almonds graphic -->
+    <!-- Biscuit slice 1 -->
+    <path
+        android:pathData="M90,140 L160,135 L170,195 L100,200 Z"
+        android:fillColor="#D97706"/>
+    <path
+        android:pathData="M95,145 L155,140 L165,190 L105,195 Z"
+        android:fillColor="#FDE68A"/>
+    <!-- Almond flakes on top of biscuit -->
+    <path
+        android:pathData="M110,150 A6,10 30,1,0 120,165 A6,10 30,1,0 110,150 Z"
+        android:fillColor="#92400E"/>
+    <path
+        android:pathData="M130,155 A7,11 -20,1,0 145,170 A7,11 -20,1,0 130,155 Z"
+        android:fillColor="#B45309"/>
+    <path
+        android:pathData="M115,175 A8,12 15,1,0 130,190 A8,12 15,1,0 115,175 Z"
+        android:fillColor="#78350F"/>
+    <!-- Biscuit slice 2 -->
+    <path
+        android:pathData="M145,150 L215,145 L220,205 L150,210 Z"
+        android:fillColor="#D97706"/>
+    <path
+        android:pathData="M150,155 L210,150 L215,200 L155,205 Z"
+        android:fillColor="#FEF3C7"/>
+    <!-- Almond flakes on biscuit 2 -->
+    <path
+        android:pathData="M165,160 A6,10 40,1,0 175,175 A6,10 40,1,0 165,160 Z"
+        android:fillColor="#92400E"/>
+    <path
+        android:pathData="M185,165 A7,11 -10,1,0 200,180 A7,11 -10,1,0 185,165 Z"
+        android:fillColor="#B45309"/>
+    <!-- Whole Almonds scattered at bottom -->
+    <path
+        android:pathData="M120,215 A12,18 45,1,0 145,230 A12,18 45,1,0 120,215 Z"
+        android:fillColor="#92400E"/>
+    <path
+        android:pathData="M160,218 A11,16 -30,1,0 180,232 A11,16 -30,1,0 160,218 Z"
+        android:fillColor="#78350F"/>
+</vector>

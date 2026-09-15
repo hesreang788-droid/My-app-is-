@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Warm Light Yellow/Orange -->
+    <path
+        android:fillColor="#FFFBEB"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Big Ripe Watermelon Slice or Orange Back -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M78,42a22,22 0 1,1 -44,0a22,22 0 1,1 44,0z" />
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M66,28a12,12 0 0,0 -12,12c0,3 1,6 3,8c4,-2 8,-4 13,-4c2,0 4,1 6,2c-2,-10 -6,-18 -10,-18z" />
+    <!-- Leaf on orange -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M60,20c6,-4 14,-2 18,2c-4,6 -12,4 -18,-2z" />
+    <!-- Ripe Banana Cluster Front -->
+    <!-- Banana 1 -->
+    <path
+        android:fillColor="#EAB308"
+        android:pathData="M24,42c12,0 36,12 48,34c-6,4 -16,4 -24,-2c-14,-10 -24,-22 -24,-32z" />
+    <!-- Banana 2 (Lower front) -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M32,54c16,4 42,20 50,42c-8,4 -22,2 -32,-6c-12,-10 -18,-24 -18,-36z" />
+    <!-- Banana Tips & Crown -->
+    <path
+        android:fillColor="#713F12"
+        android:pathData="M20,40l6,4l-4,4z M82,96l4,-2l-2,6z" />
+    <!-- Mango Right -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M74,62c8,-8 22,-8 28,4c6,14 -2,26 -14,28c-12,2 -20,-8 -18,-20c1,-6 2,-10 4,-12z" />
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M94,64c4,6 4,14 0,18c-2,-4 -2,-12 0,-18z" />
+</vector>

@@ -30,6 +30,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.PriceCategory
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
 import com.example.ui.components.ArdbSubScreenTopBar
 import com.example.ui.components.RielCurrencyBadge
 import com.example.ui.components.SecondaryMenuCard
@@ -43,15 +45,19 @@ fun CommodityMenuScreen(
   onSelectWeeklyAveragePrices: () -> Unit,
   onSelectExportRicePrices: () -> Unit,
   onSelectAgriProductsPrices: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   val scrollState = rememberScrollState()
 
   Scaffold(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = "តម្លៃទំនិញ",
-        onBackClick = onBackClick
+        titleEnglish = "Commodity Prices",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),
@@ -92,14 +98,14 @@ fun CommodityMenuScreen(
 
       // Title & Subtitle
       Text(
-        text = "តម្លៃទំនិញ",
+        text = if (lang.isKhmer) "តម្លៃទំនិញ" else "Commodity Prices",
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF1E293B)
       )
 
       Text(
-        text = "COMMODITY PRICES",
+        text = if (lang.isKhmer) "COMMODITY PRICES" else "MARKET BENCHMARKS",
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         color = Color(0xFF64748B),
@@ -119,7 +125,9 @@ fun CommodityMenuScreen(
         // Card 1: Daily Consumer Goods Price
         SecondaryMenuCard(
           titleKhmer = "តម្លៃគ្រឿងឧបភោគបរិភោគ\nប្រចាំថ្ងៃ",
+          titleEnglish = "Daily Consumer Goods\nPrices",
           subtitleKhmer = "តម្លៃប្រចាំថ្ងៃ",
+          subtitleEnglish = "Daily Prices",
           iconContent = {
             RielCurrencyBadge(
               tintColor = Color.Black,
@@ -133,7 +141,9 @@ fun CommodityMenuScreen(
         // Card 2: Weekly Average Commodity Price
         SecondaryMenuCard(
           titleKhmer = "តម្លៃទំនិញជាមធ្យមប្រចាំ\nសប្តាហ៍",
+          titleEnglish = "Weekly Average Commodity\nPrices",
           subtitleKhmer = "តម្លៃមធ្យមប្រចាំសប្តាហ៍",
+          subtitleEnglish = "Weekly Average",
           iconContent = {
             RielCurrencyBadge(
               tintColor = Color.Black,
@@ -147,7 +157,9 @@ fun CommodityMenuScreen(
         // Card 3: Export Rice FOB Price
         SecondaryMenuCard(
           titleKhmer = "តម្លៃអង្ករនាំចេញ",
+          titleEnglish = "Export Rice Prices (FOB)",
           subtitleKhmer = "តម្លៃ FOB",
+          subtitleEnglish = "FOB Export Price",
           iconContent = {
             RielCurrencyBadge(
               tintColor = Color.Black,
@@ -161,7 +173,9 @@ fun CommodityMenuScreen(
         // Card 4: Certain Agricultural Products Price
         SecondaryMenuCard(
           titleKhmer = "តម្លៃកសិផលមួយចំនួន",
+          titleEnglish = "Key Agricultural Commodities",
           subtitleKhmer = "តម្លៃប្រចាំថ្ងៃ",
+          subtitleEnglish = "Daily Agri Prices",
           iconContent = {
             RielCurrencyBadge(
               tintColor = Color.Black,

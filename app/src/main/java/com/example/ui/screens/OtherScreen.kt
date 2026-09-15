@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -20,30 +21,29 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
-import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.CurrencyExchange
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,16 +52,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.ArdbData
-import com.example.ui.components.ArdbBankEmblem
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
 import com.example.ui.components.ArdbSubScreenTopBar
 import com.example.ui.components.FourShapesBadge
 import com.example.ui.theme.ArdbGreenContainer
@@ -71,27 +74,38 @@ import com.example.ui.theme.CardAmberBg
 import com.example.ui.theme.CardAmberBorder
 import com.example.ui.theme.CardAmberIcon
 
-@OptIn(ExperimentalMaterial3Api::class)
+private const val FACEBOOK_PAGE_WEB_URL = "https://www.facebook.com/SafeKhmerVegetable"
+private const val FACEBOOK_PAGE_ID_OR_NAME = "SafeKhmerVegetable"
+
+private const val INSTAGRAM_PROFILE_WEB_URL = "https://www.instagram.com/seyloseylo"
+private const val INSTAGRAM_USERNAME = "seyloseylo"
+
+private const val GOOGLE_MAPS_LOCATION_URL = "https://share.google/43DpF12qzBpgf3U7K"
+
+/**
+ * Page 3 Replacement: Contact Us & Social Links
+ * Dedicated to បន្លែខ្មែរសុវត្ថិភាព (Safe Khmer Vegetable)
+ */
 @Composable
 fun OtherScreen(
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   val context = LocalContext.current
+  val clipboardManager = LocalClipboardManager.current
   val scrollState = rememberScrollState()
 
-  var showLoanCalculator by remember { mutableStateOf(false) }
-  var showExchangeRates by remember { mutableStateOf(false) }
-  var showBranches by remember { mutableStateOf(false) }
-  var showAboutUs by remember { mutableStateOf(false) }
-
-  val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+  var copiedItem by remember { mutableStateOf<String?>(null) }
 
   Scaffold(
     topBar = {
       ArdbSubScreenTopBar(
-        titleKhmer = "ផ្សេងៗ",
-        onBackClick = onBackClick
+        titleKhmer = "ទំនាក់ទំនង និងបណ្តាញសង្គម",
+        titleEnglish = "Contact & Social Links",
+        onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle
       )
     },
     containerColor = Color(0xFFFBFDFB),
@@ -106,7 +120,7 @@ fun OtherScreen(
     ) {
       Spacer(modifier = Modifier.height(16.dp))
 
-      // Header Emblem
+      // Hero Brand Badge
       Box(
         modifier = Modifier
           .size(80.dp)
@@ -120,495 +134,803 @@ fun OtherScreen(
 
       Spacer(modifier = Modifier.height(12.dp))
 
+      // Brand Title
       Text(
-        text = "ផ្សេងៗ",
+        text = "បន្លែខ្មែរសុវត្ថិភាព",
         fontSize = 22.sp,
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF1E293B)
+        color = ArdbGreenDark
       )
 
       Text(
-        text = "OTHER SERVICES & INFORMATION",
-        fontSize = 12.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = Color(0xFF64748B),
-        letterSpacing = 1.sp,
-        modifier = Modifier.padding(top = 2.dp)
+        text = "SAFE KHMER VEGETABLE",
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFF166534),
+        letterSpacing = 1.2.sp
       )
 
-      Spacer(modifier = Modifier.height(24.dp))
+      Spacer(modifier = Modifier.height(4.dp))
 
-      // Menu Cards
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-      ) {
-        OtherMenuItemCard(
-          titleKhmer = "សាខា និងទីតាំងផ្តល់សេវា",
-          titleEnglish = "ARDB Branches & Contact Network",
-          icon = Icons.Default.LocationOn,
-          iconColor = Color(0xFFE11D48),
-          onClick = { showBranches = true },
-          testTag = "menu_branches"
-        )
-
-        OtherMenuItemCard(
-          titleKhmer = "គណនាប្រាក់កម្ចីកសិកម្ម",
-          titleEnglish = "Agri-Loan Repayment Calculator",
-          icon = Icons.Default.Calculate,
-          iconColor = ArdbGreenPrimary,
-          onClick = { showLoanCalculator = true },
-          testTag = "menu_loan_calc"
-        )
-
-        OtherMenuItemCard(
-          titleKhmer = "អត្រាប្តូរប្រាក់ប្រចាំថ្ងៃ",
-          titleEnglish = "Daily Foreign Exchange Rates",
-          icon = Icons.Default.CurrencyExchange,
-          iconColor = Color(0xFF0284C7),
-          onClick = { showExchangeRates = true },
-          testTag = "menu_exchange_rates"
-        )
-
-        OtherMenuItemCard(
-          titleKhmer = "អំពីធនាគារ ARDB",
-          titleEnglish = "About ARDB Bank & Vision",
-          icon = Icons.Default.Info,
-          iconColor = CardAmberIcon,
-          onClick = { showAboutUs = true },
-          testTag = "menu_about_us"
-        )
-      }
-
-      Spacer(modifier = Modifier.height(20.dp))
-
-      // Direct Hotline Banner
-      Card(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 16.dp),
-        colors = CardDefaults.cardColors(containerColor = ArdbGreenContainer),
-        shape = RoundedCornerShape(16.dp)
+      Surface(
+        color = Color(0xFFE0F2FE),
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
       ) {
         Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp),
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
-          Surface(
-            shape = CircleShape,
-            color = ArdbGreenPrimary,
-            modifier = Modifier.size(44.dp)
-          ) {
-            Box(contentAlignment = Alignment.Center) {
-              Icon(imageVector = Icons.Default.Phone, contentDescription = null, tint = Color.White)
-            }
-          }
-
-          Spacer(modifier = Modifier.width(14.dp))
-
-          Column(modifier = Modifier.weight(1f)) {
-            Text(
-              text = "លេខទូរស័ព្ទទាន់ហេតុការណ៍",
-              fontSize = 13.sp,
-              fontWeight = FontWeight.Bold,
-              color = ArdbGreenDark
-            )
-            Text(
-              text = "(+855) 23 210 828 / 012 858 288",
-              fontSize = 14.sp,
-              fontWeight = FontWeight.Bold,
-              color = Color(0xFF1E293B)
-            )
-          }
-
-          Button(
-            onClick = {
-              Toast.makeText(context, "កំពុងភ្ជាប់ទៅកាន់លេខទូរស័ព្ទ ARDB...", Toast.LENGTH_SHORT).show()
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = ArdbGreenPrimary),
-            shape = RoundedCornerShape(8.dp)
-          ) {
-            Text("ហៅចេញ", fontSize = 12.sp)
-          }
-        }
-      }
-
-      Spacer(modifier = Modifier.height(30.dp))
-    }
-
-    // Modal Sheet 1: Loan Calculator
-    if (showLoanCalculator) {
-      ModalBottomSheet(
-        onDismissRequest = { showLoanCalculator = false },
-        sheetState = sheetState
-      ) {
-        LoanCalculatorBottomSheet()
-      }
-    }
-
-    // Modal Sheet 2: Exchange Rates
-    if (showExchangeRates) {
-      ModalBottomSheet(
-        onDismissRequest = { showExchangeRates = false },
-        sheetState = sheetState
-      ) {
-        ExchangeRatesBottomSheet()
-      }
-    }
-
-    // Modal Sheet 3: Branches
-    if (showBranches) {
-      ModalBottomSheet(
-        onDismissRequest = { showBranches = false },
-        sheetState = sheetState
-      ) {
-        BranchesBottomSheet()
-      }
-    }
-
-    // Modal Sheet 4: About Us
-    if (showAboutUs) {
-      ModalBottomSheet(
-        onDismissRequest = { showAboutUs = false },
-        sheetState = sheetState
-      ) {
-        AboutUsBottomSheet()
-      }
-    }
-  }
-}
-
-@Composable
-fun OtherMenuItemCard(
-  titleKhmer: String,
-  titleEnglish: String,
-  icon: ImageVector,
-  iconColor: Color,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-  testTag: String = ""
-) {
-  Surface(
-    modifier = modifier
-      .fillMaxWidth()
-      .clip(RoundedCornerShape(14.dp))
-      .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(14.dp))
-      .clickable(onClick = onClick)
-      .testTag(testTag),
-    color = Color.White
-  ) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 16.dp, vertical = 14.dp),
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = iconColor.copy(alpha = 0.12f),
-        modifier = Modifier.size(42.dp)
-      ) {
-        Box(contentAlignment = Alignment.Center) {
           Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = iconColor,
-            modifier = Modifier.size(22.dp)
+            imageVector = Icons.Default.Verified,
+            contentDescription = "Verified",
+            tint = Color(0xFF0284C7),
+            modifier = Modifier.size(16.dp)
+          )
+          Spacer(modifier = Modifier.width(6.dp))
+          Text(
+            text = "ទំព័រផ្លូវការ និងបណ្តាញសង្គមតំណភ្ជាប់ផ្ទាល់ (Official Channels)",
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Color(0xFF0369A1)
           )
         }
       }
 
-      Spacer(modifier = Modifier.width(14.dp))
+      Spacer(modifier = Modifier.height(20.dp))
 
-      Column(modifier = Modifier.weight(1f)) {
+      // Content Column
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+      ) {
+        // Section Header
         Text(
-          text = titleKhmer,
-          fontSize = 15.sp,
+          text = "បណ្តាញសង្គមផ្លូវការ (Social Media Channels)",
+          fontSize = 14.sp,
           fontWeight = FontWeight.Bold,
           color = Color(0xFF1E293B)
         )
-        Text(
-          text = titleEnglish,
-          fontSize = 11.sp,
-          color = Color(0xFF64748B)
+
+        // CARD 1: Facebook Page Card
+        SocialLinkCard(
+          platformName = "Facebook",
+          platformAccountKh = "បន្លែខ្មែរសុវត្ថិភាព",
+          platformAccountEn = "Safe Khmer Vegetable",
+          urlDisplay = "facebook.com/SafeKhmerVegetable",
+          themeColor = Color(0xFF1877F2),
+          headerBgGradient = Brush.horizontalGradient(
+            listOf(Color(0xFF1877F2), Color(0xFF2563EB))
+          ),
+          onOpenInApp = {
+            launchFacebookPage(
+              context = context,
+              pageWebUrl = FACEBOOK_PAGE_WEB_URL,
+              pageIdOrName = FACEBOOK_PAGE_ID_OR_NAME
+            )
+          },
+          onCopyLink = {
+            clipboardManager.setText(AnnotatedString(FACEBOOK_PAGE_WEB_URL))
+            copiedItem = "Facebook"
+            Toast.makeText(context, "បានចម្លងតំណភ្ជាប់ Facebook!", Toast.LENGTH_SHORT).show()
+          },
+          onShareLink = {
+            shareText(
+              context = context,
+              title = "Safe Khmer Vegetable on Facebook",
+              text = "សូមចូលរួមតាមដានទំព័រ Facebook បន្លែខ្មែរសុវត្ថិភាព (Safe Khmer Vegetable): $FACEBOOK_PAGE_WEB_URL"
+            )
+          },
+          isCopied = copiedItem == "Facebook",
+          testTag = "card_facebook_channel"
         )
-      }
 
-      Icon(
-        imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
-        contentDescription = null,
-        tint = Color(0xFF94A3B8),
-        modifier = Modifier.size(14.dp)
-      )
-    }
-  }
-}
+        // CARD 2: Instagram Profile Card
+        SocialLinkCard(
+          platformName = "Instagram",
+          platformAccountKh = "@seyloseylo",
+          platformAccountEn = "Safe Khmer Vegetable Official",
+          urlDisplay = "instagram.com/seyloseylo",
+          themeColor = Color(0xFFE1306C),
+          headerBgGradient = Brush.horizontalGradient(
+            listOf(Color(0xFF833AB4), Color(0xFFFD1D1D), Color(0xFFF77737))
+          ),
+          onOpenInApp = {
+            launchInstagramProfile(
+              context = context,
+              profileWebUrl = INSTAGRAM_PROFILE_WEB_URL,
+              username = INSTAGRAM_USERNAME
+            )
+          },
+          onCopyLink = {
+            clipboardManager.setText(AnnotatedString(INSTAGRAM_PROFILE_WEB_URL))
+            copiedItem = "Instagram"
+            Toast.makeText(context, "បានចម្លងតំណភ្ជាប់ Instagram!", Toast.LENGTH_SHORT).show()
+          },
+          onShareLink = {
+            shareText(
+              context = context,
+              title = "Safe Khmer Vegetable on Instagram",
+              text = "សូមតាមដាន Instagram របស់បន្លែខ្មែរសុវត្ថិភាព: @seyloseylo $INSTAGRAM_PROFILE_WEB_URL"
+            )
+          },
+          isCopied = copiedItem == "Instagram",
+          testTag = "card_instagram_channel"
+        )
 
-@Composable
-fun LoanCalculatorBottomSheet() {
-  var loanAmountText by remember { mutableStateOf("5000") }
-  var loanDurationMonthsText by remember { mutableStateOf("12") }
-  var annualInterestRateText by remember { mutableStateOf("6.5") }
+        Spacer(modifier = Modifier.height(4.dp))
 
-  val loanAmount = loanAmountText.toDoubleOrNull() ?: 5000.0
-  val months = loanDurationMonthsText.toIntOrNull() ?: 12
-  val rate = annualInterestRateText.toDoubleOrNull() ?: 6.5
+        // Direct Inquiries & Hotline
+        Text(
+          text = "ការបញ្ជាទិញ និងទំនាក់ទំនងផ្ទាល់ (Inquiries & Orders)",
+          fontSize = 14.sp,
+          fontWeight = FontWeight.Bold,
+          color = Color(0xFF1E293B)
+        )
 
-  val monthlyRate = (rate / 100.0) / 12.0
-  val monthlyPayment = if (monthlyRate > 0 && months > 0) {
-    val factor = Math.pow(1 + monthlyRate, months.toDouble())
-    (loanAmount * monthlyRate * factor) / (factor - 1)
-  } else 0.0
+        // Contact Hotline Banner
+        Card(
+          modifier = Modifier.fillMaxWidth(),
+          colors = CardDefaults.cardColors(containerColor = ArdbGreenContainer),
+          shape = RoundedCornerShape(16.dp)
+        ) {
+          Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Surface(
+                shape = CircleShape,
+                color = ArdbGreenPrimary,
+                modifier = Modifier.size(44.dp)
+              ) {
+                Box(contentAlignment = Alignment.Center) {
+                  Icon(imageVector = Icons.Default.Phone, contentDescription = null, tint = Color.White)
+                }
+              }
 
-  val totalPayment = monthlyPayment * months
-  val totalInterest = totalPayment - loanAmount
+              Spacer(modifier = Modifier.width(14.dp))
 
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(horizontal = 20.dp, vertical = 10.dp)
-  ) {
-    Text(
-      text = "គណនាប្រាក់កម្ចីកសិកម្ម ARDB",
-      fontSize = 18.sp,
-      fontWeight = FontWeight.Bold,
-      color = ArdbGreenPrimary
-    )
-    Text(
-      text = "គម្រោងឥណទានពិសេសអត្រាការប្រាក់ទាបសម្រាប់វិស័យកសិកម្ម",
-      fontSize = 12.sp,
-      color = Color(0xFF64748B)
-    )
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = "សេវាកម្មអតិថិជន និងការបញ្ជាទិញ",
+                  fontSize = 13.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = ArdbGreenDark
+                )
+                Text(
+                  text = "096 723 4566",
+                  fontSize = 14.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = Color(0xFF1E293B)
+                )
+              }
 
-    Spacer(modifier = Modifier.height(14.dp))
+              Button(
+                onClick = {
+                  val callIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:0967234566"))
+                  context.startActivity(callIntent)
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = ArdbGreenPrimary),
+                shape = RoundedCornerShape(8.dp)
+              ) {
+                Text("ហៅចេញ", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+              }
+            }
 
-    OutlinedTextField(
-      value = loanAmountText,
-      onValueChange = { loanAmountText = it },
-      label = { Text("ទំហំកម្ចី (USD)") },
-      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-      singleLine = true,
-      modifier = Modifier.fillMaxWidth()
-    )
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = Color(0xFFD7ECD9))
+            Spacer(modifier = Modifier.height(10.dp))
 
-    Spacer(modifier = Modifier.height(8.dp))
-
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      OutlinedTextField(
-        value = loanDurationMonthsText,
-        onValueChange = { loanDurationMonthsText = it },
-        label = { Text("រយៈពេល (ខែ)") },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        singleLine = true,
-        modifier = Modifier.weight(1f)
-      )
-      OutlinedTextField(
-        value = annualInterestRateText,
-        onValueChange = { annualInterestRateText = it },
-        label = { Text("ការប្រាក់ប្រចាំឆ្នាំ (%)") },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        singleLine = true,
-        modifier = Modifier.weight(1f)
-      )
-    }
-
-    Spacer(modifier = Modifier.height(16.dp))
-
-    Surface(
-      shape = RoundedCornerShape(12.dp),
-      color = Color(0xFFF0FDF4),
-      border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFBBF7D0)),
-      modifier = Modifier.fillMaxWidth()
-    ) {
-      Column(modifier = Modifier.padding(14.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text("ការបង់សងប្រចាំខែប៉ាន់ស្មាន:", fontSize = 13.sp, color = Color(0xFF166534))
-          Text("$${String.format("%.2f", monthlyPayment)}", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = ArdbGreenPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Icon(
+                imageVector = Icons.Default.LocationOn,
+                contentDescription = null,
+                tint = ArdbGreenDark,
+                modifier = Modifier.size(18.dp)
+              )
+              Spacer(modifier = Modifier.width(8.dp))
+              Text(
+                text = "ដឹកជញ្ជូនរហ័សដល់គេហដ្ឋានក្នុងរាជធានីភ្នំពេញ និងបណ្តាខេត្ត",
+                fontSize = 12.sp,
+                color = ArdbGreenDark,
+                fontWeight = FontWeight.Medium
+              )
+            }
+          }
         }
-        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text("ការប្រាក់សរុប:", fontSize = 12.sp, color = Color(0xFF475569))
-          Text("$${String.format("%.2f", totalInterest)}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-          Text("ទឹកប្រាក់សរុបត្រូវសង:", fontSize = 12.sp, color = Color(0xFF475569))
-          Text("$${String.format("%.2f", totalPayment)}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        }
-      }
-    }
 
-    Spacer(modifier = Modifier.height(24.dp))
-  }
-}
+        Spacer(modifier = Modifier.height(4.dp))
 
-@Composable
-fun ExchangeRatesBottomSheet() {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(horizontal = 20.dp, vertical = 10.dp)
-  ) {
-    Text(
-      text = "អត្រាប្តូរប្រាក់ប្រចាំថ្ងៃ",
-      fontSize = 18.sp,
-      fontWeight = FontWeight.Bold,
-      color = Color(0xFF1E293B)
-    )
-    Text(
-      text = "ធនាគារជាតិនៃកម្ពុជា & ARDB (01-09-2026)",
-      fontSize = 12.sp,
-      color = Color(0xFF64748B)
-    )
+        // Store Location on Google Maps Header
+        Text(
+          text = "ទីតាំងហាងផ្ទាល់ (Store Location on Map)",
+          fontSize = 14.sp,
+          fontWeight = FontWeight.Bold,
+          color = Color(0xFF1E293B)
+        )
 
-    Spacer(modifier = Modifier.height(14.dp))
-
-    val rates = listOf(
-      Triple("USD / KHR", "4,085 ៛", "4,095 ៛"),
-      Triple("THB / KHR", "118.50 ៛", "120.20 ៛"),
-      Triple("EUR / KHR", "4,450 ៛", "4,490 ៛"),
-      Triple("VND / KHR", "0.16 ៛", "0.17 ៛")
-    )
-
-    rates.forEach { (curr, buy, sell) ->
-      Card(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(vertical = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))
-      ) {
-        Row(
+        // CARD 3: Google Maps Location Card
+        Card(
           modifier = Modifier
             .fillMaxWidth()
-            .padding(12.dp),
+            .testTag("card_google_maps_location"),
+          shape = RoundedCornerShape(16.dp),
+          colors = CardDefaults.cardColors(containerColor = Color.White),
+          elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+          Column(modifier = Modifier.fillMaxWidth()) {
+            // Header Ribbon
+            Box(
+              modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                  Brush.horizontalGradient(
+                    listOf(Color(0xFF0F9D58), Color(0xFF34A853), Color(0xFF4285F4))
+                  )
+                )
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                  Surface(
+                    shape = CircleShape,
+                    color = Color.White,
+                    modifier = Modifier.size(32.dp)
+                  ) {
+                    Box(contentAlignment = Alignment.Center) {
+                      Icon(
+                        imageVector = Icons.Default.LocationOn,
+                        contentDescription = "Google Maps",
+                        tint = Color(0xFFEA4335),
+                        modifier = Modifier.size(20.dp)
+                      )
+                    }
+                  }
+                  Spacer(modifier = Modifier.width(10.dp))
+                  Column {
+                    Text(
+                      text = "Google Maps",
+                      fontSize = 15.sp,
+                      fontWeight = FontWeight.Bold,
+                      color = Color.White
+                    )
+                    Text(
+                      text = "Store Pin & Directions",
+                      fontSize = 11.sp,
+                      color = Color.White.copy(alpha = 0.9f)
+                    )
+                  }
+                }
+
+                Surface(
+                  shape = RoundedCornerShape(12.dp),
+                  color = Color.White.copy(alpha = 0.25f)
+                ) {
+                  Text(
+                    text = "បើកផែនទី",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                  )
+                }
+              }
+            }
+
+            // Body Details
+            Column(modifier = Modifier.padding(16.dp)) {
+              Text(
+                text = "ទីតាំងហាង បន្លែខ្មែរសុវត្ថិភាព",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF1E293B)
+              )
+
+              Text(
+                text = "Safe Khmer Vegetable Store & Pick-Up Point",
+                fontSize = 13.sp,
+                color = Color(0xFF64748B),
+                fontWeight = FontWeight.Medium
+              )
+
+              Spacer(modifier = Modifier.height(10.dp))
+
+              // Clickable URL Row
+              Row(
+                modifier = Modifier
+                  .fillMaxWidth()
+                  .clip(RoundedCornerShape(8.dp))
+                  .background(Color(0xFFF8FAFC))
+                  .clickable { launchGoogleMapsLocation(context, GOOGLE_MAPS_LOCATION_URL) }
+                  .padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Icon(
+                  imageVector = Icons.Default.OpenInNew,
+                  contentDescription = null,
+                  tint = Color(0xFF0F9D58),
+                  modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                  text = "share.google/43DpF12qzBpgf3U7K",
+                  fontSize = 13.sp,
+                  color = Color(0xFF0F9D58),
+                  fontWeight = FontWeight.SemiBold,
+                  textDecoration = TextDecoration.Underline,
+                  modifier = Modifier.weight(1f)
+                )
+              }
+
+              Spacer(modifier = Modifier.height(14.dp))
+              HorizontalDivider(color = Color(0xFFF1F5F9))
+              Spacer(modifier = Modifier.height(12.dp))
+
+              // Action Buttons Row
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                // Primary: Open in Google Maps
+                Button(
+                  onClick = { launchGoogleMapsLocation(context, GOOGLE_MAPS_LOCATION_URL) },
+                  colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0F9D58)),
+                  shape = RoundedCornerShape(10.dp),
+                  modifier = Modifier
+                    .weight(1.5f)
+                    .height(44.dp)
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.LocationOn,
+                    contentDescription = "Open Maps",
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp)
+                  )
+                  Spacer(modifier = Modifier.width(6.dp))
+                  Text(
+                    text = "មើលលើផែនទី",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                  )
+                }
+
+                // Secondary: Copy Link
+                OutlinedButton(
+                  onClick = {
+                    clipboardManager.setText(AnnotatedString(GOOGLE_MAPS_LOCATION_URL))
+                    copiedItem = "Maps"
+                    Toast.makeText(context, "បានចម្លងតំណភ្ជាប់ទីតាំង!", Toast.LENGTH_SHORT).show()
+                  },
+                  shape = RoundedCornerShape(10.dp),
+                  modifier = Modifier
+                    .weight(1f)
+                    .height(44.dp)
+                ) {
+                  Icon(
+                    imageVector = if (copiedItem == "Maps") Icons.Default.Check else Icons.Default.ContentCopy,
+                    contentDescription = "Copy",
+                    tint = if (copiedItem == "Maps") Color(0xFF2E7D32) else Color(0xFF64748B),
+                    modifier = Modifier.size(15.dp)
+                  )
+                  Spacer(modifier = Modifier.width(4.dp))
+                  Text(
+                    text = if (copiedItem == "Maps") "បានចម្លង" else "ចម្លង",
+                    fontSize = 12.sp,
+                    color = if (copiedItem == "Maps") Color(0xFF2E7D32) else Color(0xFF64748B)
+                  )
+                }
+
+                // Share Button
+                IconButton(
+                  onClick = {
+                    shareText(
+                      context = context,
+                      title = "ទីតាំងហាង បន្លែខ្មែរសុវត្ថិភាព",
+                      text = "ទីតាំងហាង បន្លែខ្មែរសុវត្ថិភាព (Safe Khmer Vegetable): $GOOGLE_MAPS_LOCATION_URL"
+                    )
+                  },
+                  modifier = Modifier.size(44.dp)
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.Share,
+                    contentDescription = "Share",
+                    tint = Color(0xFF64748B)
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
+
+      Spacer(modifier = Modifier.height(28.dp))
+
+      // Footer
+      Text(
+        text = "បន្លែខ្មែរសុវត្ថិភាព • Safe Khmer Vegetable\nគាំទ្រកសិផលធម្មជាតិខ្មែរ ដើម្បីសុខភាពគ្រួសារអ្នក",
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Normal,
+        color = Color(0xFF64748B),
+        textAlign = TextAlign.Center,
+        lineHeight = 18.sp,
+        modifier = Modifier.padding(bottom = 32.dp, start = 16.dp, end = 16.dp)
+      )
+    }
+  }
+}
+
+/**
+ * Interactive Social Media Card with deep-link app opener, clickable hyperlink, and copy/share.
+ */
+@Composable
+fun SocialLinkCard(
+  platformName: String,
+  platformAccountKh: String,
+  platformAccountEn: String,
+  urlDisplay: String,
+  themeColor: Color,
+  headerBgGradient: Brush,
+  onOpenInApp: () -> Unit,
+  onCopyLink: () -> Unit,
+  onShareLink: () -> Unit,
+  isCopied: Boolean,
+  testTag: String
+) {
+  Card(
+    modifier = Modifier
+      .fillMaxWidth()
+      .testTag(testTag),
+    shape = RoundedCornerShape(16.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+  ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+      // Header Ribbon
+      Box(
+        modifier = Modifier
+          .fillMaxWidth()
+          .background(headerBgGradient)
+          .padding(horizontal = 16.dp, vertical = 12.dp)
+      ) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically
         ) {
-          Text(text = curr, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-          Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(horizontalAlignment = Alignment.End) {
-              Text("ទិញចូល", fontSize = 10.sp, color = Color(0xFF64748B))
-              Text(buy, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = ArdbGreenPrimary)
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            Surface(
+              shape = CircleShape,
+              color = Color.White,
+              modifier = Modifier.size(32.dp)
+            ) {
+              Box(contentAlignment = Alignment.Center) {
+                Icon(
+                  imageVector = Icons.Default.Language,
+                  contentDescription = platformName,
+                  tint = themeColor,
+                  modifier = Modifier.size(18.dp)
+                )
+              }
             }
-            Column(horizontalAlignment = Alignment.End) {
-              Text("លក់ចេញ", fontSize = 10.sp, color = Color(0xFF64748B))
-              Text(sell, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFE11D48))
+            Spacer(modifier = Modifier.width(10.dp))
+            Column {
+              Text(
+                text = platformName,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+              )
+              Text(
+                text = "Open directly in $platformName App",
+                fontSize = 11.sp,
+                color = Color.White.copy(alpha = 0.85f)
+              )
             }
           }
-        }
-      }
-    }
 
-    Spacer(modifier = Modifier.height(24.dp))
-  }
-}
-
-@Composable
-fun BranchesBottomSheet() {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(horizontal = 20.dp, vertical = 10.dp)
-  ) {
-    Text(
-      text = "បណ្តាញសាខាធនាគារ ARDB",
-      fontSize = 18.sp,
-      fontWeight = FontWeight.Bold,
-      color = ArdbGreenPrimary
-    )
-    Text(
-      text = "បម្រើសេវាទូទាំងប្រទេសកម្ពុជា",
-      fontSize = 12.sp,
-      color = Color(0xFF64748B)
-    )
-
-    Spacer(modifier = Modifier.height(14.dp))
-
-    ArdbData.ardbBranches.forEach { branch ->
-      Card(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(vertical = 5.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
-      ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-          Text(branch.nameKhmer, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF1E293B))
-          Text(branch.address, fontSize = 11.sp, color = Color(0xFF475569), modifier = Modifier.padding(top = 2.dp))
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .padding(top = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+          Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = Color.White.copy(alpha = 0.25f)
           ) {
-            Text("ទូរស័ព្ទ: ${branch.phone}", fontSize = 11.sp, color = ArdbGreenPrimary, fontWeight = FontWeight.SemiBold)
-            Text(branch.hours, fontSize = 10.sp, color = Color(0xFF64748B))
+            Text(
+              text = "ភ្ជាប់ផ្ទាល់",
+              fontSize = 11.sp,
+              fontWeight = FontWeight.Bold,
+              color = Color.White,
+              modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+          }
+        }
+      }
+
+      // Body Details
+      Column(modifier = Modifier.padding(16.dp)) {
+        Text(
+          text = platformAccountKh,
+          fontSize = 16.sp,
+          fontWeight = FontWeight.Bold,
+          color = Color(0xFF1E293B)
+        )
+
+        Text(
+          text = platformAccountEn,
+          fontSize = 13.sp,
+          color = Color(0xFF64748B),
+          fontWeight = FontWeight.Medium
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Clickable URL Row
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(0xFFF8FAFC))
+            .clickable { onOpenInApp() }
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Icon(
+            imageVector = Icons.Default.OpenInNew,
+            contentDescription = null,
+            tint = themeColor,
+            modifier = Modifier.size(16.dp)
+          )
+          Spacer(modifier = Modifier.width(8.dp))
+          Text(
+            text = urlDisplay,
+            fontSize = 13.sp,
+            color = themeColor,
+            fontWeight = FontWeight.SemiBold,
+            textDecoration = TextDecoration.Underline,
+            modifier = Modifier.weight(1f)
+          )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+        HorizontalDivider(color = Color(0xFFF1F5F9))
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Action Buttons Row
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          // Primary: Open in App
+          Button(
+            onClick = onOpenInApp,
+            colors = ButtonDefaults.buttonColors(containerColor = themeColor),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier
+              .weight(1.5f)
+              .height(44.dp)
+          ) {
+            Icon(
+              imageVector = Icons.Default.OpenInNew,
+              contentDescription = "Open App",
+              tint = Color.White,
+              modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+              text = "បើកក្នុង App",
+              fontSize = 13.sp,
+              fontWeight = FontWeight.Bold,
+              color = Color.White
+            )
+          }
+
+          // Secondary: Copy Link
+          OutlinedButton(
+            onClick = onCopyLink,
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier
+              .weight(1f)
+              .height(44.dp)
+          ) {
+            Icon(
+              imageVector = if (isCopied) Icons.Default.Check else Icons.Default.ContentCopy,
+              contentDescription = "Copy",
+              tint = if (isCopied) Color(0xFF2E7D32) else Color(0xFF64748B),
+              modifier = Modifier.size(15.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+              text = if (isCopied) "បានចម្លង" else "ចម្លង",
+              fontSize = 12.sp,
+              color = if (isCopied) Color(0xFF2E7D32) else Color(0xFF64748B)
+            )
+          }
+
+          // Share Button
+          IconButton(
+            onClick = onShareLink,
+            modifier = Modifier.size(44.dp)
+          ) {
+            Icon(
+              imageVector = Icons.Default.Share,
+              contentDescription = "Share",
+              tint = Color(0xFF64748B)
+            )
           }
         }
       }
     }
-
-    Spacer(modifier = Modifier.height(24.dp))
   }
 }
 
-@Composable
-fun AboutUsBottomSheet() {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(horizontal = 20.dp, vertical = 10.dp)
-  ) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-      Surface(
-        shape = CircleShape,
-        color = Color(0xFFE8F5E9),
-        modifier = Modifier.size(42.dp)
-      ) {
-        Box(contentAlignment = Alignment.Center) {
-          ArdbBankEmblem(modifier = Modifier.size(30.dp))
-        }
-      }
-      Spacer(modifier = Modifier.width(12.dp))
-      Column {
-        Text("ធនាគារ ARDB", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = ArdbGreenPrimary)
-        Text("Agricultural and Rural Development Bank", fontSize = 11.sp, color = Color(0xFF64748B))
-      }
+/**
+ * Launch Facebook Page directly in the Facebook or Facebook Lite app,
+ * falling back to browser if not installed.
+ */
+private fun launchFacebookPage(
+  context: Context,
+  pageWebUrl: String,
+  pageIdOrName: String
+) {
+  // Try 1: Explicit Facebook Katana app package with fb://facewebmodal
+  try {
+    val fbIntent = Intent(Intent.ACTION_VIEW, Uri.parse("fb://facewebmodal/f?href=$pageWebUrl")).apply {
+      setPackage("com.facebook.katana")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
     }
+    context.startActivity(fbIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
 
-    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+  // Try 2: Explicit Facebook Katana with fb://page
+  try {
+    val fbPageIntent = Intent(Intent.ACTION_VIEW, Uri.parse("fb://page/$pageIdOrName")).apply {
+      setPackage("com.facebook.katana")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(fbPageIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
 
-    Text(
-      text = "បេសកកម្ម",
-      fontSize = 13.sp,
-      fontWeight = FontWeight.Bold,
-      color = Color(0xFF1E293B)
-    )
-    Text(
-      text = "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម (ARDB) ជាធនាគាររដ្ឋ ដើរតួនាទីយ៉ាងសំខាន់ក្នុងការអនុវត្តគោលនយោបាយហិរញ្ញប្បទានគាំទ្រដល់កសិករ សហគមន៍កសិកម្ម និងសហគ្រាសធុនតូច និងមធ្យម ក្នុងខ្សែច្រវាក់តម្លៃកសិកម្មទូទាំងប្រទេសកម្ពុជា។",
-      fontSize = 12.sp,
-      color = Color(0xFF475569),
-      lineHeight = 18.sp,
-      modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
-    )
+  // Try 3: Facebook Lite package
+  try {
+    val fbLiteIntent = Intent(Intent.ACTION_VIEW, Uri.parse(pageWebUrl)).apply {
+      setPackage("com.facebook.lite")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(fbLiteIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
 
-    Text(
-      text = "មុខងារចម្បងក្នុងកម្មវិធី",
-      fontSize = 13.sp,
-      fontWeight = FontWeight.Bold,
-      color = Color(0xFF1E293B)
-    )
-    Text(
-      text = "• តាមដានតម្លៃទំនិញកសិផល និងម្ហូបអាហារប្រចាំថ្ងៃតាមទីផ្សាររាជធានី-ខេត្ត\n• ឯកសារបច្ចេកទេសកសិកម្ម និងគម្រោងគំរូវិនិយោគ\n• ការណែនាំស្តីពីជំងឺ-កត្តាចង្រៃ និងវិធីសាស្ត្រព្យាបាល\n• សេវាគណនាប្រាក់កម្ចី និងព័ត៌មានសាខា",
-      fontSize = 12.sp,
-      color = Color(0xFF475569),
-      lineHeight = 18.sp,
-      modifier = Modifier.padding(top = 4.dp)
-    )
+  // Try 4: Generic fb:// scheme without package pinning
+  try {
+    val genericFbIntent = Intent(Intent.ACTION_VIEW, Uri.parse("fb://facewebmodal/f?href=$pageWebUrl")).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(genericFbIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
 
-    Spacer(modifier = Modifier.height(24.dp))
+  // Fallback: Open in web browser
+  try {
+    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(pageWebUrl)).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(webIntent)
+  } catch (e: Exception) {
+    Toast.makeText(context, "មិនអាចបើក Facebook បានទេ", Toast.LENGTH_SHORT).show()
+  }
+}
+
+/**
+ * Launch Instagram Profile directly in the Instagram app,
+ * falling back to browser if not installed.
+ */
+private fun launchInstagramProfile(
+  context: Context,
+  profileWebUrl: String,
+  username: String
+) {
+  // Try 1: Explicit Instagram Android package with profile web URL
+  try {
+    val instaAppIntent = Intent(Intent.ACTION_VIEW, Uri.parse(profileWebUrl)).apply {
+      setPackage("com.instagram.android")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(instaAppIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
+
+  // Try 2: Explicit Instagram with instagram://user URI scheme
+  try {
+    val instaSchemeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=$username")).apply {
+      setPackage("com.instagram.android")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(instaSchemeIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
+
+  // Try 3: Generic instagram:// scheme without package pinning
+  try {
+    val genericSchemeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=$username")).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(genericSchemeIntent)
+    return
+  } catch (_: Exception) {
+    // Continue
+  }
+
+  // Fallback: Open in web browser
+  try {
+    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(profileWebUrl)).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(webIntent)
+  } catch (e: Exception) {
+    Toast.makeText(context, "មិនអាចបើក Instagram បានទេ", Toast.LENGTH_SHORT).show()
+  }
+}
+
+/**
+ * Share text via standard Android share sheet
+ */
+private fun shareText(context: Context, title: String, text: String) {
+  try {
+    val sendIntent: Intent = Intent().apply {
+      action = Intent.ACTION_SEND
+      putExtra(Intent.EXTRA_TEXT, text)
+      putExtra(Intent.EXTRA_TITLE, title)
+      type = "text/plain"
+    }
+    val shareIntent = Intent.createChooser(sendIntent, title)
+    context.startActivity(shareIntent)
+  } catch (e: Exception) {
+    Toast.makeText(context, "មិនអាចចែករំលែកបានទេ", Toast.LENGTH_SHORT).show()
+  }
+}
+
+/**
+ * Launch Google Maps or browser with the store location link
+ */
+private fun launchGoogleMapsLocation(context: Context, locationUrl: String) {
+  try {
+    val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(locationUrl)).apply {
+      setPackage("com.google.android.apps.maps")
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(mapIntent)
+    return
+  } catch (_: Exception) {
+    // Continue if Maps app is not installed
+  }
+
+  try {
+    val genericIntent = Intent(Intent.ACTION_VIEW, Uri.parse(locationUrl)).apply {
+      flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    }
+    context.startActivity(genericIntent)
+  } catch (e: Exception) {
+    Toast.makeText(context, "មិនអាចបើកផែនទីបានទេ", Toast.LENGTH_SHORT).show()
   }
 }

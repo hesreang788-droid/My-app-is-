@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -47,6 +49,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.model.AppLanguage
+import com.example.model.LocalAppLanguage
 import com.example.ui.theme.ArdbGreenPrimary
 import com.example.ui.theme.CardAmberBg
 import com.example.ui.theme.CardAmberBorder
@@ -60,62 +64,101 @@ import com.example.ui.theme.CardGreenIcon
 import com.example.ui.theme.PriceDownGreen
 import com.example.ui.theme.PriceNeutralGray
 import com.example.ui.theme.PriceUpRed
+import androidx.compose.foundation.Image
+import androidx.compose.material.icons.filled.Verified
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
+import com.example.util.AppStrings
+
+/**
+ * Safe Khmer Vegetables Logo (បន្លែខ្មែរសុវត្ថិភាព)
+ * High-detail vector brand logo featuring organic vegetable calligraphy
+ */
+@Composable
+fun SafeKhmerVegLogo(modifier: Modifier = Modifier) {
+  Image(
+    painter = painterResource(id = R.drawable.img_safe_veg_logo),
+    contentDescription = "ផ្សារបន្លែខ្មែរសុវត្ថិភាព Logo",
+    modifier = modifier,
+    contentScale = ContentScale.Fit
+  )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ArdbHomeTopBar(
   onNotificationClick: () -> Unit,
   onSettingsClick: () -> Unit,
+  onLanguageToggle: (AppLanguage) -> Unit,
   unreadNotifications: Int = 2
 ) {
+  val currentLanguage = LocalAppLanguage.current
+
   Surface(
     color = ArdbGreenPrimary,
     modifier = Modifier.fillMaxWidth()
   ) {
-    Row(
+    Column(
       modifier = Modifier
         .fillMaxWidth()
-        .padding(horizontal = 16.dp, vertical = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.SpaceBetween
+        .statusBarsPadding()
+        .padding(horizontal = 14.dp, vertical = 8.dp)
     ) {
+      // Row 1: Safe Khmer Veg Logo + App Title + (Notification & Settings icons)
       Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.weight(1f)
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
       ) {
-        // ARDB Emblem Icon
+        // Safe Khmer Vegetables Logo Emblem
         Surface(
-          shape = CircleShape,
+          shape = RoundedCornerShape(8.dp),
           color = Color.White,
-          modifier = Modifier.size(38.dp)
+          shadowElevation = 2.dp,
+          modifier = Modifier.size(36.dp)
         ) {
-          Box(contentAlignment = Alignment.Center) {
-            ArdbBankEmblem(modifier = Modifier.size(28.dp))
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(2.dp)
+          ) {
+            SafeKhmerVegLogo(modifier = Modifier.size(32.dp))
           }
         }
 
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(8.dp))
 
-        Column {
+        // App Title & CamGAP badge with weight(1f) to use available space comfortably
+        Column(modifier = Modifier.weight(1f)) {
           Text(
-            text = "ARDB ដើម្បីក...",
-            fontSize = 18.sp,
+            text = AppStrings.appTitle(currentLanguage),
+            fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
           )
-          Text(
-            text = "ធនាគារអភិវឌ្ឍន៍ជនបទ និងកសិកម្ម",
-            fontSize = 11.sp,
-            color = Color.White.copy(alpha = 0.85f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-          )
+          Surface(
+            shape = RoundedCornerShape(4.dp),
+            color = Color(0xFF1B5E20),
+            modifier = Modifier
+              .padding(top = 1.dp)
+              .wrapContentWidth()
+          ) {
+            Text(
+              text = if (currentLanguage.isKhmer) "CamGAP • កសិកម្មល្អ" else "CamGAP • GAP Certified",
+              fontSize = 8.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = Color.White,
+              maxLines = 1,
+              softWrap = false,
+              modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+            )
+          }
         }
-      }
 
-      Row(verticalAlignment = Alignment.CenterVertically) {
+        Spacer(modifier = Modifier.width(4.dp))
+
+        // Utility icons: Notification & Settings
         BadgedBox(
           badge = {
             if (unreadNotifications > 0) {
@@ -123,7 +166,7 @@ fun ArdbHomeTopBar(
                 containerColor = Color(0xFFFF5252),
                 contentColor = Color.White
               ) {
-                Text(text = "$unreadNotifications", fontSize = 10.sp)
+                Text(text = "$unreadNotifications", fontSize = 9.sp)
               }
             }
           }
@@ -131,31 +174,75 @@ fun ArdbHomeTopBar(
           IconButton(
             onClick = onNotificationClick,
             modifier = Modifier
-              .size(38.dp)
+              .size(32.dp)
               .testTag("notification_button")
           ) {
             Icon(
               imageVector = Icons.Default.Notifications,
               contentDescription = "Notifications",
-              tint = Color.White
+              tint = Color.White,
+              modifier = Modifier.size(19.dp)
             )
           }
         }
 
-        Spacer(modifier = Modifier.width(4.dp))
-
         IconButton(
           onClick = onSettingsClick,
           modifier = Modifier
-            .size(38.dp)
+            .size(32.dp)
             .testTag("settings_button")
         ) {
           Icon(
             imageVector = Icons.Default.Settings,
             contentDescription = "Settings",
-            tint = Color.White
+            tint = Color.White,
+            modifier = Modifier.size(19.dp)
           )
         }
+      }
+
+      Spacer(modifier = Modifier.height(6.dp))
+
+      // Row 2: Informative GAP safety produce subtitle & Quick Language Toggle Pill
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+      ) {
+        Surface(
+          shape = RoundedCornerShape(8.dp),
+          color = Color.White.copy(alpha = 0.16f),
+          modifier = Modifier.weight(1f)
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Icon(
+              imageVector = Icons.Default.Verified,
+              contentDescription = "Verified Safe",
+              tint = Color(0xFFC8E6C9),
+              modifier = Modifier.size(13.dp)
+            )
+            Spacer(modifier = Modifier.width(5.dp))
+            Text(
+              text = AppStrings.bankSubtitle(currentLanguage),
+              fontSize = 9.5.sp,
+              color = Color.White,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis
+            )
+          }
+        }
+
+        Spacer(modifier = Modifier.width(6.dp))
+
+        // Quick Language Toggle Pill directly accessible
+        LanguageTogglePill(
+          currentLanguage = currentLanguage,
+          onLanguageChange = onLanguageToggle,
+          onDarkBackground = true
+        )
       }
     }
   }
@@ -165,14 +252,19 @@ fun ArdbHomeTopBar(
 @Composable
 fun ArdbSubScreenTopBar(
   titleKhmer: String,
+  titleEnglish: String? = null,
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   actions: @Composable () -> Unit = {}
 ) {
+  val currentLanguage = LocalAppLanguage.current
+  val displayTitle = if (currentLanguage.isKhmer) titleKhmer else (titleEnglish ?: titleKhmer)
+
   TopAppBar(
     title = {
       Text(
-        text = titleKhmer,
-        fontSize = 18.sp,
+        text = displayTitle,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Bold,
         color = ArdbGreenPrimary,
         maxLines = 1,
@@ -191,7 +283,17 @@ fun ArdbSubScreenTopBar(
         )
       }
     },
-    actions = { actions() },
+    actions = {
+      if (onLanguageToggle != null) {
+        LanguageTogglePill(
+          currentLanguage = currentLanguage,
+          onLanguageChange = onLanguageToggle,
+          onDarkBackground = false,
+          modifier = Modifier.padding(end = 4.dp)
+        )
+      }
+      actions()
+    },
     colors = TopAppBarDefaults.topAppBarColors(
       containerColor = Color.White,
       titleContentColor = ArdbGreenPrimary
@@ -407,6 +509,60 @@ fun FourShapesBadge(
 }
 
 /**
+ * User Information & Profile badge for Home Screen navigation
+ */
+@Composable
+fun UserInformationBadge(
+  modifier: Modifier = Modifier,
+  tintColor: Color = CardGreenIcon,
+  badgeSize: Int = 46
+) {
+  Canvas(modifier = modifier.size(badgeSize.dp)) {
+    val w = size.width
+    val h = size.height
+
+    // Outer rounded ID card shield
+    drawRoundRect(
+      color = tintColor.copy(alpha = 0.15f),
+      topLeft = Offset(w * 0.10f, h * 0.08f),
+      size = Size(w * 0.80f, h * 0.84f),
+      cornerRadius = CornerRadius(14f, 14f)
+    )
+    drawRoundRect(
+      color = tintColor,
+      topLeft = Offset(w * 0.10f, h * 0.08f),
+      size = Size(w * 0.80f, h * 0.84f),
+      cornerRadius = CornerRadius(14f, 14f),
+      style = Stroke(width = 2.5f)
+    )
+
+    // User Avatar Head
+    drawCircle(
+      color = tintColor,
+      radius = w * 0.16f,
+      center = Offset(w * 0.50f, h * 0.38f)
+    )
+
+    // User Avatar Shoulders
+    val shoulderPath = Path().apply {
+      moveTo(w * 0.26f, h * 0.76f)
+      cubicTo(w * 0.28f, h * 0.58f, w * 0.72f, h * 0.58f, w * 0.74f, h * 0.76f)
+      lineTo(w * 0.26f, h * 0.76f)
+      close()
+    }
+    drawPath(shoulderPath, color = tintColor)
+
+    // Lanyard / badge clip at the top
+    drawRoundRect(
+      color = tintColor,
+      topLeft = Offset(w * 0.40f, h * 0.04f),
+      size = Size(w * 0.20f, h * 0.08f),
+      cornerRadius = CornerRadius(4f, 4f)
+    )
+  }
+}
+
+/**
  * ARDB Official Bank Emblem
  */
 @Composable
@@ -454,6 +610,10 @@ fun FeatureNavCard(
   modifier: Modifier = Modifier,
   testTag: String = ""
 ) {
+  val isKhmer = LocalAppLanguage.current.isKhmer
+  val primaryTitle = if (isKhmer) titleKhmer else titleEnglish
+  val secondaryTitle = if (isKhmer) titleEnglish else titleKhmer
+
   Surface(
     modifier = modifier
       .fillMaxWidth()
@@ -481,19 +641,23 @@ fun FeatureNavCard(
 
       Column(modifier = Modifier.weight(1f)) {
         Text(
-          text = titleKhmer,
-          fontSize = 20.sp,
+          text = primaryTitle,
+          fontSize = 16.sp,
           fontWeight = FontWeight.Bold,
           color = Color(0xFF23272F),
-          lineHeight = 26.sp
+          lineHeight = 21.sp,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
-          text = titleEnglish,
-          fontSize = 13.sp,
+          text = secondaryTitle,
+          fontSize = 11.sp,
           fontWeight = FontWeight.SemiBold,
           color = Color(0xFF4A5568),
-          letterSpacing = 0.5.sp
+          letterSpacing = 0.3.sp,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
         )
       }
     }
@@ -507,11 +671,17 @@ fun FeatureNavCard(
 fun SecondaryMenuCard(
   titleKhmer: String,
   subtitleKhmer: String? = null,
+  titleEnglish: String? = null,
+  subtitleEnglish: String? = null,
   iconContent: @Composable () -> Unit,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   testTag: String = ""
 ) {
+  val isKhmer = LocalAppLanguage.current.isKhmer
+  val displayTitle = if (isKhmer) titleKhmer else (titleEnglish ?: titleKhmer)
+  val displaySubtitle = if (isKhmer) subtitleKhmer else (subtitleEnglish ?: subtitleKhmer)
+
   Surface(
     modifier = modifier
       .fillMaxWidth()
@@ -539,16 +709,16 @@ fun SecondaryMenuCard(
 
       Column(modifier = Modifier.weight(1f)) {
         Text(
-          text = titleKhmer,
+          text = displayTitle,
           fontSize = 17.sp,
           fontWeight = FontWeight.Bold,
           color = Color(0xFF1E293B),
           lineHeight = 23.sp
         )
-        if (!subtitleKhmer.isNullOrEmpty()) {
+        if (!displaySubtitle.isNullOrEmpty()) {
           Spacer(modifier = Modifier.height(3.dp))
           Text(
-            text = subtitleKhmer,
+            text = displaySubtitle,
             fontSize = 13.sp,
             color = Color(0xFF64748B)
           )

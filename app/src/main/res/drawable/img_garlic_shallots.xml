@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Warm Light Cream -->
+    <path
+        android:fillColor="#FEFCE8"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Purple Shallot Left -->
+    <path
+        android:fillColor="#A855F7"
+        android:pathData="M38,48c-10,0 -18,10 -16,22c2,12 12,18 22,18c10,0 18,-8 16,-20c-1,-8 -6,-16 -12,-18z" />
+    <path
+        android:fillColor="#7E22CE"
+        android:pathData="M36,36l4,14l-8,-2z" />
+    <path
+        android:fillColor="#C084FC"
+        android:pathData="M30,58c-2,6 0,12 4,16c-2,-6 -1,-12 2,-16z" />
+    <!-- White Plump Garlic Bulb Center -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M70,44c-16,0 -26,14 -22,32c3,12 16,18 28,18c12,0 22,-8 22,-20c0,-14 -12,-28 -22,-30z" />
+    <!-- Garlic Stem Top -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M68,30l6,16l-8,-2z" />
+    <!-- Garlic Clove Segments -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M64,48c-4,10 -4,24 -1,36c1,-12 2,-26 5,-34z M76,48c4,10 4,24 1,36c-1,-12 -2,-26 -5,-34z" />
+    <!-- Ginger Root Right -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M84,76c-4,0 -8,4 -8,8c0,4 4,6 8,6c6,0 12,2 14,8c2,4 6,4 8,0c2,-6 -2,-14 -8,-16c-2,-4 -8,-6 -14,-6z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M88,80a2,2 0 1,1 0.1,0z M94,86a2,2 0 1,1 0.1,0z" />
+</vector>

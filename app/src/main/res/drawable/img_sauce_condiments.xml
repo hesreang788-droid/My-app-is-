@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Warm Light Amber -->
+    <path
+        android:fillColor="#FFFBEB"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Glass Bottle 1 Left (Fish Sauce / Soy Sauce - Amber Brown) -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M32,48h16a4,4 0 0,1 4,4v44a6,6 0 0,1 -6,6h-12a6,6 0 0,1 -6,-6v-44a4,4 0 0,1 4,-4z" />
+    <!-- Bottle Neck & Red Cap -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M37,32h6v16h-6z" />
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M35,26h10a2,2 0 0,1 2,2v4a2,2 0 0,1 -2,2h-10a2,2 0 0,1 -2,-2v-4a2,2 0 0,1 2,-2z" />
+    <!-- Bottle Label -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M30,62h20v18h-20z" />
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M33,68h14v2h-14z M35,74h10v2h-10z" />
+    <!-- Clay Jar Right (Palm Sugar / Fermented Paste) -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M64,60c-4,10 -6,24 0,34c4,6 12,8 24,8c12,0 20,-2 24,-8c6,-10 4,-24 0,-34h-48z" />
+    <!-- Jar Lid -->
+    <path
+        android:fillColor="#92400E"
+        android:pathData="M60,54h36a3,3 0 0,1 3,3v3h-42v-3a3,3 0 0,1 3,-3z" />
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M74,48h8a2,2 0 0,1 2,2v4h-12v-4a2,2 0 0,1 2,-2z" />
+    <!-- Tie String on Jar -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M59,62h38v2h-38z" />
+</vector>

@@ -74,7 +74,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.ArdbData
+import com.example.model.AppLanguage
 import com.example.model.CommodityItem
+import com.example.model.LocalAppLanguage
 import com.example.model.PriceCategory
 import com.example.ui.components.ArdbBankEmblem
 import com.example.ui.components.ArdbSubScreenTopBar
@@ -92,10 +94,13 @@ import com.example.ui.theme.TableRowAlt
 @Composable
 fun PriceTableScreen(
   screenTitle: String = "តម្លៃគ្រឿងឧបភោគបរិភោគប្រចាំថ្ងៃ",
+  screenTitleEnglish: String? = null,
   initialCategory: PriceCategory = PriceCategory.ALL,
   onBackClick: () -> Unit,
+  onLanguageToggle: ((AppLanguage) -> Unit)? = null,
   modifier: Modifier = Modifier
 ) {
+  val lang = LocalAppLanguage.current
   val context = LocalContext.current
   var selectedYear by remember { mutableStateOf("ទាំងអស់") }
   var selectedMonth by remember { mutableStateOf("ទាំងអស់") }
@@ -126,7 +131,9 @@ fun PriceTableScreen(
     topBar = {
       ArdbSubScreenTopBar(
         titleKhmer = screenTitle,
+        titleEnglish = screenTitleEnglish ?: "Daily Commodity Prices",
         onBackClick = onBackClick,
+        onLanguageToggle = onLanguageToggle,
         actions = {
           IconButton(
             onClick = { isSearchVisible = !isSearchVisible },
@@ -306,7 +313,7 @@ fun PriceTableScreen(
           FilterChip(
             selected = selectedCategory == cat,
             onClick = { selectedCategory = cat },
-            label = { Text(cat.khmerLabel, fontSize = 12.sp) },
+            label = { Text("${cat.khmerLabel} • ${cat.englishLabel}", fontSize = 12.sp) },
             colors = FilterChipDefaults.filterChipColors(
               selectedContainerColor = ArdbGreenPrimary,
               selectedLabelColor = Color.White
@@ -417,6 +424,7 @@ fun PriceTableScreen(
 
 @Composable
 fun TableFullHeader() {
+  val lang = LocalAppLanguage.current
   Column(
     modifier = Modifier
       .width(580.dp)
@@ -437,7 +445,7 @@ fun TableFullHeader() {
           .border(0.5.dp, Color.White.copy(alpha = 0.3f)),
         contentAlignment = Alignment.Center
       ) {
-        Text("ល.រ", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(if (lang.isKhmer) "ល.រ" else "No.", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
       }
 
       Box(
@@ -448,7 +456,7 @@ fun TableFullHeader() {
           .border(0.5.dp, Color.White.copy(alpha = 0.3f)),
         contentAlignment = Alignment.Center
       ) {
-        Text("មុខទំនិញ", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(if (lang.isKhmer) "មុខទំនិញ" else "Commodity Item", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
       }
 
       Box(
@@ -459,7 +467,7 @@ fun TableFullHeader() {
           .border(0.5.dp, Color.White.copy(alpha = 0.3f)),
         contentAlignment = Alignment.Center
       ) {
-        Text("ឯកតា", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(if (lang.isKhmer) "ឯកតា" else "Unit", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
       }
 
       // Date 1 Header (31-08-26)
@@ -618,8 +626,9 @@ fun TableRowItem(
     )
 
     // Commodity Name
+    val lang = LocalAppLanguage.current
     Text(
-      text = item.nameKhmer,
+      text = if (lang.isKhmer) item.nameKhmer else item.nameEnglish,
       fontSize = 11.sp,
       fontWeight = FontWeight.SemiBold,
       color = Color(0xFF1E293B),
@@ -701,7 +710,7 @@ fun TableRowItem(
 
 fun getCategoryDrawable(category: PriceCategory): Int {
   return when (category) {
-    PriceCategory.BEEF -> R.drawable.img_category_beef_1788351381697
+    PriceCategory.BEEF -> R.drawable.img_category_beef_fresh_1788420449987
     PriceCategory.PORK,
     PriceCategory.POULTRY,
     PriceCategory.FISH -> R.drawable.img_category_poultry_1788351400714

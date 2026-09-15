@@ -1,6 +1,6 @@
 {
-  "name": "ARDB Agriculture",
-  "description": "ARDB Agricultural Food Market, Foodstuff Purchases, Technical Support and Market Price Indices",
+  "name": "Safe Khmer Vegetables",
+  "description": "Safe Khmer Vegetables app - wholesale and retail safe greenhouse vegetables following Good Agricultural Practices (GAP)",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

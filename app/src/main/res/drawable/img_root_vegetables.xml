@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Background Container Warm Neutral/Orange -->
+    <path
+        android:fillColor="#FFF7ED"
+        android:pathData="M0,0h120v120h-120z" />
+    <!-- Potato Background Left -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M32,68c-12,0 -20,8 -18,20c2,10 14,14 26,12c12,-2 18,-10 16,-20c-2,-10 -12,-12 -24,-12z" />
+    <!-- Potato dots/spots -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M24,76a2,2 0 1,1 0.1,0z M36,88a1.5,1.5 0 1,1 0.1,0z M44,78a1.5,1.5 0 1,1 0.1,0z" />
+    <!-- Red/Purple Onion Right -->
+    <path
+        android:fillColor="#9333EA"
+        android:pathData="M78,58c-12,0 -22,8 -20,22c2,12 14,20 26,20c12,0 22,-8 20,-22c-2,-14 -14,-20 -26,-20z" />
+    <!-- Onion Tip & Roots -->
+    <path
+        android:fillColor="#C084FC"
+        android:pathData="M76,46l4,12l-8,0z" />
+    <path
+        android:fillColor="#7E22CE"
+        android:pathData="M68,74c2,6 8,10 16,10c8,0 12,-4 14,-10"
+        android:strokeColor="#7E22CE"
+        android:strokeWidth="1.5" />
+    <!-- Crisp Carrot Center (Diagonal) -->
+    <!-- Carrot Greens Leaves Top -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M64,18c-4,8 -12,14 -12,22c4,-2 8,-2 10,0c-2,-8 4,-16 6,-22c2,6 6,14 4,22c2,-2 6,-2 8,0c-2,-8 -8,-14 -16,-22z" />
+    <!-- Carrot Body -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M48,40c6,-4 18,-2 22,4c-6,26 -16,52 -20,64c-4,-12 -8,-38 -2,-68z" />
+    <!-- Carrot Ridges / Texture Lines -->
+    <path
+        android:fillColor="#C2410C"
+        android:pathData="M48,50h12v2h-12z M49,62h10v2h-10z M50,74h8v2h-8z M51,86h6v2h-6z" />
+</vector>

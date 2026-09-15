@@ -1,5 +1,6 @@
 package com.example.data
 
+import com.example.R
 import com.example.model.AgriBusinessProject
 import com.example.model.AgriTechnicalDoc
 import com.example.model.ArdbBranch
@@ -17,25 +18,25 @@ object ArdbData {
   const val SHOP_PHONES = "096 723 456 / 092 111 456 / 086 555 836"
   const val SHOP_NOTE = "សម្រាប់លក់នៅក្នុងហាង (Safe Produce & Quality Guaranteed)"
 
-  // Complete Shop Product Catalog (143 products matching "បន្លែខ្មែរសុវត្ថិភាព" Price List)
+  // Complete Shop Product Catalog (144 Items requested by user)
   val foodProducts: List<FoodProduct> = listOf(
     // ==========================================
     // ១. តម្លៃសាច់គោខ្មែរ (Khmer Fresh Beef - 18 Items)
     // ==========================================
     FoodProduct(
       id = 101,
-      nameKhmer = "សាច់ស្លាបមុខ (សាច់គោ)",
-      nameEnglish = "Beef Chuck / Shoulder (Front Wing)",
+      nameKhmer = "សាច់ស្មាមុខ (សាច់គោ)",
+      nameEnglish = "Front shoulder cut (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 54500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់ស្លាបមុខគោស្រស់ សាច់ទន់សរសៃល្អ ឆ្ងាញ់សម្រាប់ខ ស្ងោរ ឬឡុកឡាក់។"
+      descriptionKhmer = "សាច់ស្មាមុខគោស្រស់ សាច់ទន់សរសៃល្អ ឆ្ងាញ់សម្រាប់ខ ស្ងោរ ឬឡុកឡាក់។"
     ),
     FoodProduct(
       id = 102,
       nameKhmer = "ឆ្អឹងជំនី (សាច់គោ)",
-      nameEnglish = "Beef Ribs",
+      nameEnglish = "Ribs (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 24500,
       unit = "១ គីឡូក្រាម",
@@ -44,28 +45,28 @@ object ArdbData {
     ),
     FoodProduct(
       id = 103,
-      nameKhmer = "ចង្ឡូតក្រៅជាប់ខ្លាញ់ (សាច់គោ)",
-      nameEnglish = "Beef Sirloin / Outer Loin (With Fat)",
+      nameKhmer = "ចំឡកក្រៅជាប់ខ្លាញ់ (សាច់គោ)",
+      nameEnglish = "Outer tenderloin / Striploin with fat (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 64000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់ចង្ឡូតក្រៅមានស្រទាប់ខ្លាញ់ស្ដើង ឈ្ងុយទន់ សម្រាប់អាំងស្តេក ឬសាច់អាំង។"
+      descriptionKhmer = "សាច់ចំឡកក្រៅជាប់ខ្លាញ់ ស្រទាប់ខ្លាញ់ស្ដើង ឈ្ងុយទន់ សម្រាប់អាំងស្តេក ឬសាច់អាំង។"
     ),
     FoodProduct(
       id = 104,
-      nameKhmer = "ចង្ឡូតក្នុង (សាច់គោ)",
-      nameEnglish = "Beef Tenderloin / Inner Loin",
+      nameKhmer = "ចំឡកក្នុង (សាច់គោ)",
+      nameEnglish = "Tenderloin inside (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 67000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់ចង្ឡូតក្នុងទន់បំផុត សាច់ក្រហមសុទ្ធ គ្មានខ្លាញ់ ល្អឥតខ្ចោះសម្រាប់ឡុកឡាក់។"
+      descriptionKhmer = "សាច់ចំឡកក្នុងទន់បំផុត សាច់ក្រហមសុទ្ធ គ្មានខ្លាញ់ ល្អឥតខ្ចោះសម្រាប់ឡុកឡាក់។"
     ),
     FoodProduct(
       id = 105,
-      nameKhmer = "សាច់ភ្លៅ (សាច់គោ)",
-      nameEnglish = "Beef Shank / Round (Leg Meat)",
+      nameKhmer = "សច់ភ្លៅ (សាច់គោ)",
+      nameEnglish = "Thigh / Round cut (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 59100,
       unit = "១ គីឡូក្រាម",
@@ -74,28 +75,28 @@ object ArdbData {
     ),
     FoodProduct(
       id = 106,
-      nameKhmer = "បាតមុខ (សាច់គោ)",
-      nameEnglish = "Beef Brisket Point / Front Cut",
+      nameKhmer = "បាងមុខ (សាច់គោ)",
+      nameEnglish = "Brisket / Chuck (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 34500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់បាតមុខគោ សម្រាប់ស្ងោរស៊ុបគុយទាវ ឬខ។"
+      descriptionKhmer = "សាច់បាងមុខគោ សម្រាប់ស្ងោរស៊ុបគុយទាវ ឬខ។"
     ),
     FoodProduct(
       id = 107,
       nameKhmer = "សាច់ក្បាលពោះខាងមុខ (សាច់គោ)",
-      nameEnglish = "Beef Flank (Front Belly)",
+      nameEnglish = "Front flank / Belly cut (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 34500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់ក្បាលពោះគោ មានសរសៃស្វិតទន់ល្មម សម្រាប់ធ្វើសម្លការី ឬស៊ុប។"
+      descriptionKhmer = "សាច់ក្បាលពោះខាងមុខ មានសរសៃស្វិតទន់ល្មម សម្រាប់ធ្វើសម្លការី ឬស៊ុប។"
     ),
     FoodProduct(
       id = 108,
       nameKhmer = "សាច់បូក (សាច់គោ)",
-      nameEnglish = "Beef Hump (Prime Cut)",
+      nameEnglish = "Hump meat (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 74000,
       unit = "១ គីឡូក្រាម",
@@ -104,18 +105,18 @@ object ArdbData {
     ),
     FoodProduct(
       id = 109,
-      nameKhmer = "សាច់កំប្លែងមុខក្រោយ (សាច់គោ)",
-      nameEnglish = "Beef Knuckle / Rump Cut",
+      nameKhmer = "សាច់កំភួនមុខក្រោយ (សាច់គោ)",
+      nameEnglish = "Forequarter & Hindquarter shank (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 59100,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សាច់កំប្លែងមុខក្រោយ សាច់សុទ្ធគ្មានខ្លាញ់ សម្រាប់ឆាខ្ញី ឬឆាក្តៅ។"
+      descriptionKhmer = "សាច់កំភួនមុខក្រោយ សាច់សុទ្ធគ្មានខ្លាញ់ សម្រាប់ឆាខ្ញី ឬឆាក្តៅ។"
     ),
     FoodProduct(
       id = 110,
       nameKhmer = "សាច់បីជាន់ (សាច់គោ)",
-      nameEnglish = "Beef Plate / Belly (3-Layer)",
+      nameEnglish = "Three-layer beef / Beef belly cut",
       category = FoodCategory.BEEF,
       priceKhr = 42000,
       unit = "១ គីឡូក្រាម",
@@ -125,7 +126,7 @@ object ArdbData {
     FoodProduct(
       id = 111,
       nameKhmer = "សាច់ជាប់ខ្លាញ់ (សាច់គោ)",
-      nameEnglish = "Beef Intercostal (With Fat)",
+      nameEnglish = "Beef with fat / Marbled cut",
       category = FoodCategory.BEEF,
       priceKhr = 59100,
       unit = "១ គីឡូក្រាម",
@@ -134,18 +135,18 @@ object ArdbData {
     ),
     FoodProduct(
       id = 112,
-      nameKhmer = "សរសៃកែង (សាច់គោ)",
-      nameEnglish = "Beef Tendon / Heel Muscle",
+      nameKhmer = "សសៃកែង (សាច់គោ)",
+      nameEnglish = "Heel tendon / Tendon cut (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 44500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានគោខ្មែរធម្មជាតិ",
-      descriptionKhmer = "សរសៃកែងគោស្រួយទន់ សំបូរខូឡាជែន សម្រាប់ស្ងោរស៊ុប និងខ។"
+      descriptionKhmer = "សសៃកែងគោស្រួយទន់ សំបូរខូឡាជែន សម្រាប់ស្ងោរស៊ុប និងខ។"
     ),
     FoodProduct(
       id = 113,
       nameKhmer = "ជើងនិង ឆ្អឹង (សាច់គោ)",
-      nameEnglish = "Beef Marrow Bone & Feet",
+      nameEnglish = "Leg & bone (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 7500,
       unit = "១ គីឡូក្រាម",
@@ -155,7 +156,7 @@ object ArdbData {
     FoodProduct(
       id = 114,
       nameKhmer = "គ្រឿងក្នុង (សាច់គោ)",
-      nameEnglish = "Beef Tripe & Offal",
+      nameEnglish = "Beef offal / Tripe & organs",
       category = FoodCategory.BEEF,
       priceKhr = 15000,
       unit = "១ គីឡូក្រាម",
@@ -165,7 +166,7 @@ object ArdbData {
     FoodProduct(
       id = 115,
       nameKhmer = "កន្ទុយគោ (សាច់គោ)",
-      nameEnglish = "Oxtail",
+      nameEnglish = "Oxtail (Beef)",
       category = FoodCategory.BEEF,
       priceKhr = 24600,
       unit = "១ គីឡូក្រាម",
@@ -175,7 +176,7 @@ object ArdbData {
     FoodProduct(
       id = 116,
       nameKhmer = "ប្រហិតសាច់គោ (សាច់គោ)",
-      nameEnglish = "Handmade Beef Meatballs",
+      nameEnglish = "Beef meatballs",
       category = FoodCategory.BEEF,
       priceKhr = 39400,
       unit = "១ គីឡូក្រាម",
@@ -184,23 +185,23 @@ object ArdbData {
     ),
     FoodProduct(
       id = 117,
-      nameKhmer = "សាច់គោប្រឡាក់ស្ងួត (សាច់គោ)",
-      nameEnglish = "Marinated Sun-Dried Beef (Khmer Style)",
+      nameKhmer = "សាច់គោប្រឡាក់ស្ទេក (សាច់គោ)",
+      nameEnglish = "Marinated beef steak slices",
       category = FoodCategory.BEEF,
       priceKhr = 64000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "សិប្បកម្មកែច្នៃសាច់គោខ្មែរ",
-      descriptionKhmer = "សាច់គោប្រឡាក់គ្រឿងខ្មែរហាលស្ងួត ក្លិនឈ្ងុយដិតស្រួយឆ្ងាញ់។"
+      descriptionKhmer = "សាច់គោប្រឡាក់គ្រឿងខ្មែរហាលស្ទេក ក្លិនឈ្ងុយដិតស្រួយឆ្ងាញ់។"
     ),
     FoodProduct(
       id = 118,
-      nameKhmer = "សាច់ក្រកគោ (សាច់គោ)",
-      nameEnglish = "Khmer Beef Sausages",
+      nameKhmer = "សាប់ក្រកគោ (សាច់គោ)",
+      nameEnglish = "Beef sausage",
       category = FoodCategory.BEEF,
       priceKhr = 35000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "សិប្បកម្មកែច្នៃសាច់គោខ្មែរ",
-      descriptionKhmer = "សាច់ក្រកគោរសជាតិជូរអែមប្រពៃណី អាំងឬចៀនឈ្ងុយឆ្ងាញ់។"
+      descriptionKhmer = "សាប់ក្រកគោរសជាតិជូរអែមប្រពៃណី អាំងឬចៀនឈ្ងុយឆ្ងាញ់។"
     ),
 
     // ==========================================
@@ -228,7 +229,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 203,
-      nameKhmer = "សាច់ជ្រូកស្រែ សាច់បីជាន់ (Pork belly)",
+      nameKhmer = "សាច់ជ្រូកស្រែ សាច់បីជាន់ (Pork bellyk)",
       nameEnglish = "Local Pork Belly (3-Layer)",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 27600,
@@ -258,7 +259,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 206,
-      nameKhmer = "ភ្លៅវែងអត់ឆ្អឹង (Long thigh boneless)",
+      nameKhmer = "ភ្លៅវែងអត់ឆ្អឹង (Long thigh bonless)",
       nameEnglish = "Boneless Chicken Long Thigh",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 16200,
@@ -278,33 +279,33 @@ object ArdbData {
     ),
     FoodProduct(
       id = 208,
-      nameKhmer = "ដុំត្រគាកមានឆ្អឹង (Hip)",
+      nameKhmer = "ដុំត្រគៀកមានឆ្អឹង (Hip)",
       nameEnglish = "Chicken Thigh Bone-In (Hip)",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 9600,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបក្សីស្តង់ដារ",
-      descriptionKhmer = "ដុំត្រគាកមាន់ជាប់ឆ្អឹង សាច់ទន់មានជាតិខ្លាញ់តិចៗ។"
+      descriptionKhmer = "ដុំត្រគៀកមាន់ជាប់ឆ្អឹង សាច់ទន់មានជាតិខ្លាញ់តិចៗ។"
     ),
     FoodProduct(
       id = 209,
-      nameKhmer = "ដុំត្រគាកពុះ ជាប់ឆ្អឹងខ្នង (Hip)",
+      nameKhmer = "ដុំត្រគៀកពុះ ជាប់ឆ្អឹងខ្នង (Hip)",
       nameEnglish = "Chicken Hip Cut (Backbone Attached)",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 9000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបក្សីស្តង់ដារ",
-      descriptionKhmer = "ដុំត្រគាកមាន់ពុះជាប់ឆ្អឹងខ្នង សម្រាប់ស្ងោរស៊ុប និងស្ល។"
+      descriptionKhmer = "ដុំត្រគៀកមាន់ពុះជាប់ឆ្អឹងខ្នង សម្រាប់ស្ងោរស៊ុប និងស្ល។"
     ),
     FoodProduct(
       id = 210,
-      nameKhmer = "សាច់ត្រគាកសុទ្ធ (Hip Boneless)",
+      nameKhmer = "សាច់ត្រគៀកសុទ្ធ (Hip Boneless)",
       nameEnglish = "Boneless Chicken Thigh Meat",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 11400,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបក្សីស្តង់ដារ",
-      descriptionKhmer = "សាច់ត្រគាកមាន់សុទ្ធគ្មានឆ្អឹង សាច់ទន់ juicy សម្រាប់ឆា និងបំពង។"
+      descriptionKhmer = "សាច់ត្រគៀកមាន់សុទ្ធគ្មានឆ្អឹង សាច់ទន់ juicy សម្រាប់ឆា និងបំពង។"
     ),
     FoodProduct(
       id = 211,
@@ -348,7 +349,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 215,
-      nameKhmer = "កណ្ដាលស្លាប1 (Middle Wing1)",
+      nameKhmer = "កណ្តាលស្លាប1 (Middle Wing1)",
       nameEnglish = "Chicken Wing Mid-Joints",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 22200,
@@ -358,7 +359,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 216,
-      nameKhmer = "កណ្ដាលស្លាបជាប់ចុង",
+      nameKhmer = "កណ្តាលស្លាបជាប់ចុង",
       nameEnglish = "Chicken Wingettes with Tip",
       category = FoodCategory.POULTRY_PORK,
       priceKhr = 21600,
@@ -452,13 +453,13 @@ object ArdbData {
     // ==========================================
     FoodProduct(
       id = 301,
-      nameKhmer = "ស្ពៃចង្កឹះ",
+      nameKhmer = "ស្ពៃចង្កឺះ",
       nameEnglish = "Baby Bok Choy / Shanghai Cabbage",
       category = FoodCategory.VEGETABLE,
       priceKhr = 5500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព",
-      descriptionKhmer = "ស្ពៃចង្កឹះស្រស់បៃតង ដើមស្រួយ ឆាប្រេងខ្យង ឬស្លស៊ុប។"
+      descriptionKhmer = "ស្ពៃចង្កឺះស្រស់បៃតង ដើមស្រួយ ឆាប្រេងខ្យង ឬស្លស៊ុប។"
     ),
     FoodProduct(
       id = 302,
@@ -472,23 +473,23 @@ object ArdbData {
     ),
     FoodProduct(
       id = 303,
-      nameKhmer = "ស្ពៃខៀវ",
-      nameEnglish = "Green Mustard Greens",
+      nameKhmer = "ស្ពៃខ្មៅ",
+      nameEnglish = "Mustard Greens (Black)",
       category = FoodCategory.VEGETABLE,
       priceKhr = 5500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព",
-      descriptionKhmer = "ស្ពៃខៀវស្រស់ សម្រាប់ធ្វើជ្រក់ ឬស្លម្ជូរ។"
+      descriptionKhmer = "ស្ពៃខ្មៅស្រស់ សម្រាប់ធ្វើជ្រក់ ឬស្លម្ជូរ។"
     ),
     FoodProduct(
       id = 304,
-      nameKhmer = "ស្ពៃក្រញាញ់",
+      nameKhmer = "ស្ពៃក្រញ៉ាញ",
       nameEnglish = "Curly Mustard Greens",
       category = FoodCategory.VEGETABLE,
       priceKhr = 5500,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព",
-      descriptionKhmer = "ស្ពៃក្រញាញ់ស្រស់ សម្រាប់ស្លស្រឡក់ និងស៊ុប។"
+      descriptionKhmer = "ស្ពៃក្រញ៉ាញស្រស់ សម្រាប់ស្លស្រឡក់ និងស៊ុប។"
     ),
     FoodProduct(
       id = 305,
@@ -502,13 +503,13 @@ object ArdbData {
     ),
     FoodProduct(
       id = 306,
-      nameKhmer = "ស្ពៃពួយឡេង",
+      nameKhmer = "ស្ពៃពុយឡេង",
       nameEnglish = "Fresh Spinach (Puy Leng)",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8000,
       unit = "១ គីឡូក្រាម",
       farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព",
-      descriptionKhmer = "ស្ពៃពួយឡេងសំបូរជាតិដែក និងវីតាមីន សម្រាប់ស៊ុបកុមារ។"
+      descriptionKhmer = "ស្ពៃពុយឡេងសំបូរជាតិដែក និងវីតាមីន សម្រាប់ស៊ុបកុមារ។"
     ),
     FoodProduct(
       id = 307,
@@ -642,133 +643,133 @@ object ArdbData {
     ),
     FoodProduct(
       id = 320,
-      nameKhmer = "ប៉េងប៉ោះឈើរី លឿង",
+      nameKhmer = "ប៉េងប៉ោះឈីរី លឿង",
       nameEnglish = "Yellow Cherry Tomatoes",
       category = FoodCategory.VEGETABLE,
       priceKhr = 14000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព មណ្ឌលគិរី",
-      descriptionKhmer = "ប៉េងប៉ោះឈើរីលឿងផ្អែមស្រួយ សំបូរវីតាមីន ញ៉ាំស្រស់។"
+      farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព មណ្ឌុលគីរី",
+      descriptionKhmer = "ប៉េងប៉ោះឈីរីលឿងផ្អែមស្រួយ សំបូរវីតាមីន ញ៉ាំស្រស់។"
     ),
     FoodProduct(
       id = 321,
-      nameKhmer = "ប៉េងប៉ោះឈើរី ក្រហម",
+      nameKhmer = "ប៉េងប៉ោះឈីរី ក្រហម",
       nameEnglish = "Red Cherry Tomatoes",
       category = FoodCategory.VEGETABLE,
       priceKhr = 13000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព មណ្ឌលគិរី",
-      descriptionKhmer = "ប៉េងប៉ោះឈើរីក្រហមរលោង រសជាតិផ្អែមល្ហែម សំបូរ Lycopene។"
+      farmSourceKhmer = "កសិដ្ឋានបន្លែសុវត្ថិភាព មណ្ឌុលគីរី",
+      descriptionKhmer = "ប៉េងប៉ោះឈីរីក្រហមរលោង រសជាតិផ្អែមល្ហែម សំបូរ Lycopene។"
     ),
     FoodProduct(
       id = 322,
-      nameKhmer = "ស្ពៃក្តោប (មណ្ឌលគិរី)",
+      nameKhmer = "ស្ពៃក្ដោប (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Cabbage",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ស្ពៃក្តោបដាំលើដីខ្ពង់រាបមណ្ឌលគិរី ស្លឹកណែនផ្អែមស្រួយ។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ស្ពៃក្ដោបដាំលើដីខ្ពង់រាបមណ្ឌុលគីរី ស្លឹកណែនផ្អែមស្រួយ។"
     ),
     FoodProduct(
       id = 323,
-      nameKhmer = "ស្ពៃបូកគោ (មណ្ឌលគិរី)",
+      nameKhmer = "ស្ពៃបូកគោ (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Napa Cabbage",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
       descriptionKhmer = "ស្ពៃបូកគោស្រស់ សាច់ផ្អែម សម្រាប់ស៊ុប និងគីមឈី។"
     ),
     FoodProduct(
       id = 324,
-      nameKhmer = "ដំឡូងជ្វា (មណ្ឌលគិរី)",
+      nameKhmer = "ដំឡូងជ្វា (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Sweet Potatoes",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ដំឡូងជ្វាមណ្ឌលគិរី សាច់ទន់ផ្អែមឈ្ងុយ សម្រាប់ស្ងោរ ឬដុត។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ដំឡូងជ្វាមណ្ឌុលគីរី សាច់ទន់ផ្អែមឈ្ងុយ សម្រាប់ស្ងោរ ឬដុត។"
     ),
     FoodProduct(
       id = 325,
-      nameKhmer = "ដំឡូងបារាំង (មណ្ឌលគិរី)",
+      nameKhmer = "ដំឡូងបារាំង (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Fresh Potatoes",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ដំឡូងបារាំងមណ្ឌលគិរី សាច់ស្វិតខ្ទិះ សម្រាប់ស៊ុប ឬបំពង។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ដំឡូងបារាំងមណ្ឌុលគីរី សាច់ស្វិតខ្ទិះ សម្រាប់ស៊ុប ឬបំពង។"
     ),
     FoodProduct(
       id = 326,
-      nameKhmer = "ខ្ទឹមបារាំង (មណ្ឌលគិរី)",
+      nameKhmer = "ខ្ទឹមបារាំង (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Onions",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ខ្ទឹមបារាំងមណ្ឌលគិរី ផ្អែមស្រួយ សម្រាប់ឆា និងស៊ុប។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ខ្ទឹមបារាំងមណ្ឌុលគីរី ផ្អែមស្រួយ សម្រាប់ឆា និងស៊ុប។"
     ),
     FoodProduct(
       id = 327,
-      nameKhmer = "ខ្ទឹមក្រហម (មណ្ឌលគិរី)",
+      nameKhmer = "ខ្ទឹមក្រហម (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Shallots",
       category = FoodCategory.VEGETABLE,
       priceKhr = 14000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ខ្ទឹមក្រហមមណ្ឌលគិរី ក្លិនឈ្ងុយខ្លាំង សម្រាប់បំពង និងស្ល។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ខ្ទឹមក្រហមមណ្ឌុលគីរី ក្លិនឈ្ងុយខ្លាំង សម្រាប់បំពង និងស្ល។"
     ),
     FoodProduct(
       id = 328,
-      nameKhmer = "ខ្ទឹមស (មណ្ឌលគិរី)",
+      nameKhmer = "ខ្ទឹមសរ (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Garlic",
       category = FoodCategory.VEGETABLE,
       priceKhr = 12000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ខ្ទឹមសមណ្ឌលគិរី ក្លិនឈ្ងុយប្រហើរ សម្រាប់បំពង និងប្រឡាក់សាច់។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ខ្ទឹមសរមណ្ឌុលគីរី ក្លិនឈ្ងុយប្រហើរ សម្រាប់បំពង និងប្រឡាក់សាច់។"
     ),
     FoodProduct(
       id = 329,
-      nameKhmer = "មើមឃោស (មណ្ឌលគិរី)",
+      nameKhmer = "មើមយេន (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Beetroot",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "មើមឃោសពណ៌ក្រហមឆ្អៅ សម្រាប់ធ្វើភេសជ្ជៈសុខភាព និងស៊ុប។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "មើមយេនពណ៌ក្រហមឆ្អៅ សម្រាប់ធ្វើភេសជ្ជៈសុខភាព និងស៊ុប។"
     ),
     FoodProduct(
       id = 330,
-      nameKhmer = "ការ៉ុត (មណ្ឌលគិរី)",
+      nameKhmer = "ការ៉ុត (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Fresh Carrots",
       category = FoodCategory.VEGETABLE,
       priceKhr = 8500,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ការ៉ុតមណ្ឌលគិរី ស្រួយផ្អែម សំបូរ Beta-Carotene។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ការ៉ុតមណ្ឌុលគីរី ស្រួយផ្អែម សំបូរ Beta-Carotene។"
     ),
     FoodProduct(
       id = 331,
-      nameKhmer = "ផ្លែផាសិន (មណ្ឌលគិរី)",
+      nameKhmer = "ផ្លែផាសិន (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Passion Fruit",
       category = FoodCategory.VEGETABLE,
       priceKhr = 12000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
       descriptionKhmer = "ផ្លែផាសិនជូរអែមឈ្ងុយប្រហើរ សម្រាប់ធ្វើទឹកក្រឡុកសុខភាព។"
     ),
     FoodProduct(
       id = 332,
-      nameKhmer = "ផ្លែប័រ (មណ្ឌលគិរី)",
+      nameKhmer = "ផ្លែប័រ (មណ្ឌុលគីរី)",
       nameEnglish = "Mondulkiri Fresh Avocados",
       category = FoodCategory.VEGETABLE,
       priceKhr = 12000,
       unit = "១ គីឡូក្រាម",
-      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌលគិរី",
-      descriptionKhmer = "ផ្លែប័រមណ្ឌលគិរី សាច់ខាប់ខ្ទិះ គ្មានជាតិសរសៃ ជំនួយសុខភាព។"
+      farmSourceKhmer = "កសិដ្ឋានខ្ពង់រាប មណ្ឌុលគីរី",
+      descriptionKhmer = "ផ្លែប័រមណ្ឌុលគីរី សាច់ខាប់ខ្ទិះ គ្មានជាតិសរសៃ ជំនួយសុខភាព។"
     ),
     FoodProduct(
       id = 333,
@@ -842,27 +843,27 @@ object ArdbData {
     ),
 
     // ==========================================
-    // ៤. តម្លៃអង្ករប្រណិត (Fragrant Rice - 7 Items)
+    // ៤. តម្លៃអង្ករប្រណិត (Fragrant & Specialty Rice - 11 Items)
     // ==========================================
     FoodProduct(
       id = 401,
-      nameKhmer = "អង្ករផ្ការំដួល (25kg)",
-      nameEnglish = "Phka Rumduol Jasmine Rice (25kg Bag)",
+      nameKhmer = "អង្ករផ្កាម្លិះប្រណីត (25kg)",
+      nameEnglish = "Premium Jasmine Rice (25kg Bag)",
       category = FoodCategory.RICE,
       priceKhr = 98400,
       unit = "បាវ ២៥ គក",
       farmSourceKhmer = "រោងម៉ាស៊ីនកិនស្រូវបាត់ដំបង",
-      descriptionKhmer = "អង្ករផ្ការំដួលលេខ១ គ្រាប់វែង ក្រអូបឈ្ងុយ បាយទន់ឆ្ងាញ់ជាប់ចិត្ត។"
+      descriptionKhmer = "អង្ករផ្កាម្លិះលេខ១ គ្រាប់វែង ក្រអូបឈ្ងុយ បាយទន់ឆ្ងាញ់ជាប់ចិត្ត។"
     ),
     FoodProduct(
       id = 402,
-      nameKhmer = "អង្ករផ្ការំដួល (20kg)",
-      nameEnglish = "Phka Rumduol Jasmine Rice (20kg Bag)",
+      nameKhmer = "អង្ករផ្ការំដួលមាស (20kg)",
+      nameEnglish = "Phka Rumduol Golden Jasmine Rice (20kg Bag)",
       category = FoodCategory.RICE,
       priceKhr = 86000,
       unit = "បាវ ២០ គក",
-      farmSourceKhmer = "រោងម៉ាស៊ីនកិនស្រូវបាត់ដំបង",
-      descriptionKhmer = "អង្ករផ្ការំដួលសុទ្ធ ១០០% បាវ ២០ គីឡូក្រាម គុណភាពខ្ពស់។"
+      farmSourceKhmer = "សហគមន៍កសិកម្មបាត់ដំបង",
+      descriptionKhmer = "អង្ករផ្ការំដួលកម្ពុជាជាប់ចំណាត់ថ្នាក់លេខ១លើពិភពលោក ក្លិនក្រអូបឈ្ងុយធម្មជាតិ។"
     ),
     FoodProduct(
       id = 403,
@@ -871,18 +872,18 @@ object ArdbData {
       category = FoodCategory.RICE,
       priceKhr = 45000,
       unit = "បាវ ១០ គក",
-      farmSourceKhmer = "រោងម៉ាស៊ីនកិនស្រូវបាត់ដំបង",
+      farmSourceKhmer = "សហគមន៍កសិកម្មបាត់ដំបង",
       descriptionKhmer = "អង្ករផ្ការំដួលកញ្ចប់ ១០ គីឡូក្រាម ល្អឥតខ្ចោះសម្រាប់គ្រួសារ។"
     ),
     FoodProduct(
       id = 404,
-      nameKhmer = "អង្ករផ្ការំដួល (5kg)",
-      nameEnglish = "Phka Rumduol Jasmine Rice (5kg Bag)",
+      nameKhmer = "អង្ករសធម្មជាតិ ៥គក",
+      nameEnglish = "Natural White Table Rice (5kg Bag)",
       category = FoodCategory.RICE,
-      priceKhr = 24500,
+      priceKhr = 22000,
       unit = "បាវ ៥ គក",
       farmSourceKhmer = "រោងម៉ាស៊ីនកិនស្រូវបាត់ដំបង",
-      descriptionKhmer = "អង្ករផ្ការំដួលកញ្ចប់តូច ៥ គីឡូក្រាម ងាយស្រួលយួរ និងរក្សាទុក។"
+      descriptionKhmer = "អង្ករសធម្មជាតិគ្រាប់ស្អាត បាយទន់ល្មម ងាយស្រួលយួរ និងរក្សាទុក។"
     ),
     FoodProduct(
       id = 405,
@@ -906,13 +907,53 @@ object ArdbData {
     ),
     FoodProduct(
       id = 407,
-      nameKhmer = "អង្ករសែនក្រអូប (5kg)",
-      nameEnglish = "Sen Kra Ob Fragrant Rice (5kg Bag)",
+      nameKhmer = "អង្ករស្រែបាត់ដំបង",
+      nameEnglish = "Battambang Field Rice (10kg)",
       category = FoodCategory.RICE,
-      priceKhr = 23000,
-      unit = "បាវ ៥ គក",
-      farmSourceKhmer = "សហគមន៍កសិកម្មព្រះវិហារ",
-      descriptionKhmer = "អង្ករសែនក្រអូប បាវ ៥ គីឡូក្រាម បាយទន់ឆ្ងាញ់ពិសា។"
+      priceKhr = 42000,
+      unit = "បាវ ១០ គក",
+      farmSourceKhmer = "សហគមន៍កសិកម្មខេត្តបាត់ដំបង",
+      descriptionKhmer = "អង្ករស្រូវវស្សាដីជម្រៅខេត្តបាត់ដំបង បាយឆ្ងាញ់ធម្មជាតិពិតៗ។"
+    ),
+    FoodProduct(
+      id = 408,
+      nameKhmer = "អង្ករសម្រូបសុខភាព",
+      nameEnglish = "Healthy Whole Grain Brown Rice (5kg)",
+      category = FoodCategory.RICE,
+      priceKhr = 26000,
+      unit = "កញ្ចប់ ៥ គក",
+      farmSourceKhmer = "កសិដ្ឋានកសិកម្មធម្មជាតិ",
+      descriptionKhmer = "អង្ករសម្រូបសម្បូរជាតិកាកសរសៃ (Fiber) និងវីតាមីន B ជួយសុខភាព និងការពារជំងឺទឹកនោមផ្អែម។"
+    ),
+    FoodProduct(
+      id = 409,
+      nameKhmer = "អង្ករក្រហមសរីរាង្គ",
+      nameEnglish = "Organic Red Heritage Rice (5kg)",
+      category = FoodCategory.RICE,
+      priceKhr = 28000,
+      unit = "កញ្ចប់ ៥ គក",
+      farmSourceKhmer = "សហគមន៍កសិកម្មសរីរាង្គកម្ពុជា",
+      descriptionKhmer = "អង្ករក្រហមធម្មជាតិសុទ្ធ ១០០% សម្បូរអង់ទីអុកស៊ីដង់ និងជាតិដែកខ្ពស់។"
+    ),
+    FoodProduct(
+      id = 410,
+      nameKhmer = "អង្ករដំណើបខ្មៅប្រណីត",
+      nameEnglish = "Premium Black Sticky Rice (5kg)",
+      category = FoodCategory.RICE,
+      priceKhr = 30000,
+      unit = "កញ្ចប់ ៥ គក",
+      farmSourceKhmer = "កសិដ្ឋានកសិកម្មធម្មជាតិ",
+      descriptionKhmer = "អង្ករដំណើបខ្មៅគ្រាប់មូលស្អាត សម្រាប់ធ្វើបង្អែម សង់ខ្យា ឬបាយដំណើបឈ្ងុយឆ្ងាញ់។"
+    ),
+    FoodProduct(
+      id = 411,
+      nameKhmer = "អង្ករដំណើបខ្មែរផ្កាខ្ញី",
+      nameEnglish = "Traditional Khmer Sticky Rice (5kg)",
+      category = FoodCategory.RICE,
+      priceKhr = 25000,
+      unit = "កញ្ចប់ ៥ គក",
+      farmSourceKhmer = "សហគមន៍កសិកម្មស្វាយរៀង",
+      descriptionKhmer = "អង្ករដំណើបខ្មែរសុទ្ធ ស្អិតទន់ឈ្ងុយ សម្រាប់ធ្វើនំអន្សម នំបត់ និងបង្អែមប្រពៃណី។"
     ),
 
     // ==========================================
@@ -920,23 +961,23 @@ object ArdbData {
     // ==========================================
     FoodProduct(
       id = 501,
-      nameKhmer = "ទឹកត្រីរូបមេដូងដៃខៀវ ចំណុះ 750ml",
+      nameKhmer = "ទឹកត្រីរូបមេបង្កងខៀវចំណុះ 750ml",
       nameEnglish = "Blue Hand Coconut Fish Sauce 750ml",
       category = FoodCategory.SEASONING,
       priceKhr = 4000,
       unit = "១ ដប (750ml)",
       farmSourceKhmer = "សិប្បកម្មទឹកត្រីប្រពៃណី",
-      descriptionKhmer = "ទឹកត្រីរូបមេដូងដៃខៀវ ក្លិនឈ្ងុយរសជាតិដិត សម្រាប់ស្លនិងធ្វើទឹកជ្រលក់។"
+      descriptionKhmer = "ទឹកត្រីរូបមេបង្កងខៀវ ក្លិនឈ្ងុយរសជាតិដិត សម្រាប់ស្លនិងធ្វើទឹកជ្រលក់។"
     ),
     FoodProduct(
       id = 502,
-      nameKhmer = "ទឹកត្រីដូងហេងសញ្ញាត្រីសមុទ្រ3 ចំណុះ 730ml",
+      nameKhmer = "ទឹកត្រីង៉ូវហេងសញ្ញាត្រីសមុទ្រ3 ចំណុះ730ml",
       nameEnglish = "Dung Heng 3-Fish Sauce 730ml",
       category = FoodCategory.SEASONING,
       priceKhr = 5000,
       unit = "១ ដប (730ml)",
       farmSourceKhmer = "សិប្បកម្មទឹកត្រីប្រពៃណី",
-      descriptionKhmer = "ទឹកត្រីដូងហេងសញ្ញាត្រីសមុទ្រ៣ រសជាតិឆ្ងាញ់ល្មម។"
+      descriptionKhmer = "ទឹកត្រីង៉ូវហេងសញ្ញាត្រីសមុទ្រ៣ រសជាតិឆ្ងាញ់ល្មម។"
     ),
     FoodProduct(
       id = 503,
@@ -1000,13 +1041,13 @@ object ArdbData {
     ),
     FoodProduct(
       id = 509,
-      nameKhmer = "ទឹកស៊ីអ៊ីវ ហ្គោលឌិនឡូ-ដបថ្ម 500ml",
-      nameEnglish = "Golden Luo Soy Sauce (Glass Bottle) 500ml",
+      nameKhmer = "ទឹកស៊ីអ៊ីវ ហ្កោលឌិលឡា-ដបថ្ម 500ml",
+      nameEnglish = "Goldilla Soy Sauce (Glass Bottle) 500ml",
       category = FoodCategory.SEASONING,
       priceKhr = 8000,
       unit = "១ ដបថ្ម (500ml)",
       farmSourceKhmer = "សិប្បកម្មផលិតទឹកស៊ីអ៊ីវពិសេស",
-      descriptionKhmer = "ទឹកស៊ីអ៊ីវ ហ្គោលឌិនឡូ ដបថ្មអនាម័យ រសជាតិឆ្ងាញ់កម្រិតខ្ពស់។"
+      descriptionKhmer = "ទឹកស៊ីអ៊ីវ ហ្កោលឌិលឡា ដបថ្មអនាម័យ រសជាតិឆ្ងាញ់កម្រិតខ្ពស់។"
     ),
     FoodProduct(
       id = 510,
@@ -1030,7 +1071,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 512,
-      nameKhmer = "ទឹកប្រេងខ្យងពិសេស-ដបថ្ម 700ml",
+      nameKhmer = "ទឹកប្រេងខ្យងពិសស-ដបថ្ម 700ml",
       nameEnglish = "Premium Oyster Sauce Glass Bottle 700ml",
       category = FoodCategory.SEASONING,
       priceKhr = 7500,
@@ -1040,7 +1081,7 @@ object ArdbData {
     ),
     FoodProduct(
       id = 513,
-      nameKhmer = "ទឹកត្រីពិសេសសញ្ញាកប៉ាល់ធំ 650ml (ល្មម)",
+      nameKhmer = "ទឹកត្រីពិសេសសញ្ញាកប៉ាល់ធំ 650ml",
       nameEnglish = "Big Ship Fish Sauce Standard 650ml",
       category = FoodCategory.SEASONING,
       priceKhr = 11000,
@@ -1050,23 +1091,23 @@ object ArdbData {
     ),
     FoodProduct(
       id = 514,
-      nameKhmer = "មីស្វាកក សរសៃធំ",
-      nameEnglish = "Frozen Thick Egg Noodles",
+      nameKhmer = "មីស្ងួតតយ សសៃធំ",
+      nameEnglish = "Dried Thick Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 10000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "សិប្បកម្មមីខ្មែរ",
-      descriptionKhmer = "មីស្វាកកសរសៃធំ ស្វិតស្រួយ សម្រាប់ធ្វើមីគោក ឬមីទឹក។"
+      descriptionKhmer = "មីស្ងួតតយ សសៃធំ ស្វិតស្រួយ សម្រាប់ធ្វើមីគោក ឬមីទឹក។"
     ),
     FoodProduct(
       id = 515,
-      nameKhmer = "មីស្វាលឿង សរសៃតូច",
-      nameEnglish = "Yellow Thin Noodles",
+      nameKhmer = "មីស្ងួតលឿង សសៃតូច",
+      nameEnglish = "Yellow Thin Dried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 10000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "សិប្បកម្មមីខ្មែរ",
-      descriptionKhmer = "មីស្វាលឿងសរសៃតូច ឆាស្ងួត ឬស្រុះឆ្ងាញ់ជាប់ចិត្ត។"
+      descriptionKhmer = "មីស្ងួតលឿងសសៃតូច ឆាស្ងួត ឬស្រុះឆ្ងាញ់ជាប់ចិត្ត។"
     ),
     FoodProduct(
       id = 516,
@@ -1080,13 +1121,13 @@ object ArdbData {
     ),
     FoodProduct(
       id = 517,
-      nameKhmer = "ប៊ីចេងចានទ្រទឹក (ធំ)",
-      nameEnglish = "Chan Tro Teuk MSG (Large Pack)",
+      nameKhmer = "ប៊ីចេងចានទ្រវែក (ធំ)",
+      nameEnglish = "Chan Tro Vek MSG (Large Pack)",
       category = FoodCategory.SEASONING,
       priceKhr = 13000,
       unit = "១ កញ្ចប់ធំ",
       farmSourceKhmer = "ផលិតផលស្តង់ដារ",
-      descriptionKhmer = "ប៊ីចេងចានទ្រទឹក កញ្ចប់ធំ សម្រាប់ប្រើប្រាស់ក្នុងផ្ទះបាយ។"
+      descriptionKhmer = "ប៊ីចេងចានទ្រវែក កញ្ចប់ធំ សម្រាប់ប្រើប្រាស់ក្នុងផ្ទះបាយ។"
     ),
     FoodProduct(
       id = 518,
@@ -1120,83 +1161,83 @@ object ArdbData {
     ),
     FoodProduct(
       id = 521,
-      nameKhmer = "ស្ករត្នោតកំពង់ (តូច)",
-      nameEnglish = "Kampong Palm Sugar (Small Tub)",
+      nameKhmer = "ស្កររត្នោតកំប៉ុង (តូច)",
+      nameEnglish = "Palm Sugar Tub (Small)",
       category = FoodCategory.SEASONING,
       priceKhr = 12500,
       unit = "១ កំប៉ុងតូច",
       farmSourceKhmer = "សហគមន៍ស្ករត្នោតកំពង់ស្ពឺ",
-      descriptionKhmer = "ស្ករត្នោតកំពង់ស្ពឺសុទ្ធ ក្រអូបឈ្ងុយ គ្មានលាយស្ករស។"
+      descriptionKhmer = "ស្កររត្នោតកំប៉ុងតូច ក្រអូបឈ្ងុយ គ្មានលាយស្ករស។"
     ),
     FoodProduct(
       id = 522,
-      nameKhmer = "ស្ករត្នោតកំពង់ (ធំ)",
-      nameEnglish = "Kampong Palm Sugar (Large Tub)",
+      nameKhmer = "ស្កររត្នោតកំប៉ុង (ធំ)",
+      nameEnglish = "Palm Sugar Tub (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 17000,
       unit = "១ កំប៉ុងធំ",
       farmSourceKhmer = "សហគមន៍ស្ករត្នោតកំពង់ស្ពឺ",
-      descriptionKhmer = "ស្ករត្នោតកំពង់ស្ពឺកំប៉ុងធំ គុណភាពល្អបំផុត។"
+      descriptionKhmer = "ស្កររត្នោតកំប៉ុងធំ គុណភាពល្អបំផុត។"
     ),
     FoodProduct(
       id = 523,
-      nameKhmer = "ស្ករត្នោតកញ្ចប់ (ធំ)",
+      nameKhmer = "ស្កររត្នោតកញ្ចប់ (ធំ)",
       nameEnglish = "Palm Sugar Pack (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 14000,
       unit = "១ កញ្ចប់ធំ",
       farmSourceKhmer = "សហគមន៍ស្ករត្នោតកំពង់ស្ពឺ",
-      descriptionKhmer = "ស្ករត្នោតកញ្ចប់ធំ ងាយស្រួលប្រើប្រាស់។"
+      descriptionKhmer = "ស្កររត្នោតកញ្ចប់ធំ ងាយស្រួលប្រើប្រាស់។"
     ),
     FoodProduct(
       id = 524,
-      nameKhmer = "ស្ករត្នោតកញ្ចប់ (តូច)",
+      nameKhmer = "ស្កររត្នោតកញ្ចប់ (តូច)",
       nameEnglish = "Palm Sugar Pack (Small)",
       category = FoodCategory.SEASONING,
       priceKhr = 8000,
       unit = "១ កញ្ចប់តូច",
       farmSourceKhmer = "សហគមន៍ស្ករត្នោតកំពង់ស្ពឺ",
-      descriptionKhmer = "ស្ករត្នោតកញ្ចប់តូច ល្អសម្រាប់ធ្វើបង្អែម។"
+      descriptionKhmer = "ស្កររត្នោតកញ្ចប់តូច ល្អសម្រាប់ធ្វើបង្អែម។"
     ),
     FoodProduct(
       id = 525,
-      nameKhmer = "ប្រេងកន្ធក់ (តូច)",
+      nameKhmer = "ប្រេងកន្ទក់ (តូច)",
       nameEnglish = "Rice Bran Oil (Small)",
       category = FoodCategory.SEASONING,
       priceKhr = 14500,
       unit = "១ ដបតូច",
-      farmSourceKhmer = "រោងចក្រប្រេងកន្ធក់សុខភាព",
-      descriptionKhmer = "ប្រេងកន្ធក់ស្រូវសុទ្ធ ល្អសម្រាប់សុខភាពបេះដូង។"
+      farmSourceKhmer = "រោងចក្រប្រេងកន្ទក់សុខភាព",
+      descriptionKhmer = "ប្រេងកន្ទក់ស្រូវសុទ្ធ ល្អសម្រាប់សុខភាពបេះដូង។"
     ),
     FoodProduct(
       id = 526,
-      nameKhmer = "ប្រេងកន្ធក់ (ធំ)",
+      nameKhmer = "ប្រេងកន្ទក់ (ធំ)",
       nameEnglish = "Rice Bran Oil (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 26000,
       unit = "១ ដបធំ",
-      farmSourceKhmer = "រោងចក្រប្រេងកន្ធក់សុខភាព",
-      descriptionKhmer = "ប្រេងកន្ធក់ដបធំ ចំណុះសន្សំសំចៃខ្ពស់។"
+      farmSourceKhmer = "រោងចក្រប្រេងកន្ទក់សុខភាព",
+      descriptionKhmer = "ប្រេងកន្ទក់ដបធំ ចំណុះសន្សំសំចៃខ្ពស់។"
     ),
     FoodProduct(
       id = 527,
-      nameKhmer = "ប្រេងពោត សុខៈ (ធំ)",
+      nameKhmer = "ប្រេងពោត សុខះ (ធំ)",
       nameEnglish = "Sokha Corn Oil (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 16000,
       unit = "១ ដបធំ",
       farmSourceKhmer = "រោងចក្រប្រេងពោតសុខៈ",
-      descriptionKhmer = "ប្រេងពោត សុខៈ គ្មានកូឡេស្តេរ៉ុល សម្រាប់ចៀន និងឆា។"
+      descriptionKhmer = "ប្រេងពោត សុខះ គ្មានកូឡេស្តេរ៉ុល សម្រាប់ចៀន និងឆា។"
     ),
     FoodProduct(
       id = 528,
-      nameKhmer = "ប្រេងកន្ធក់ដបខៀវ (ធំ)",
+      nameKhmer = "ប្រេងកន្ទក់ដបខៀវ (ធំ)",
       nameEnglish = "Blue Bottle Rice Bran Oil (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 19000,
       unit = "១ ដបធំ",
-      farmSourceKhmer = "រោងចក្រប្រេងកន្ធក់សុខភាព",
-      descriptionKhmer = "ប្រេងកន្ធក់ដបខៀវពិសេស គុណភាពស្តង់ដារខ្ពស់។"
+      farmSourceKhmer = "រោងចក្រប្រេងកន្ទក់សុខភាព",
+      descriptionKhmer = "ប្រេងកន្ទក់ដបខៀវពិសេស គុណភាពស្តង់ដារខ្ពស់។"
     ),
     FoodProduct(
       id = 529,
@@ -1240,23 +1281,23 @@ object ArdbData {
     ),
     FoodProduct(
       id = 533,
-      nameKhmer = "ម្សៅស៊ុបខ្នររសជាតិមាន់ (តូច)",
+      nameKhmer = "ម្សៅស៊ុបខ្នរសាច់មាន់ (តូច)",
       nameEnglish = "Knorr Chicken Seasoning (Small)",
       category = FoodCategory.SEASONING,
       priceKhr = 4500,
       unit = "១ កញ្ចប់តូច",
       farmSourceKhmer = "ផលិតផល Knorr",
-      descriptionKhmer = "ម្សៅស៊ុបខ្នររសជាតិមាន់ កញ្ចប់តូច រសជាតិឆ្ងាញ់ពិតៗ។"
+      descriptionKhmer = "ម្សៅស៊ុបខ្នរសាច់មាន់ កញ្ចប់តូច រសជាតិឆ្ងាញ់ពិតៗ។"
     ),
     FoodProduct(
       id = 534,
-      nameKhmer = "ម្សៅស៊ុបខ្នររសជាតិមាន់ (ធំ)",
+      nameKhmer = "ម្សៅស៊ុបខ្នរសាច់មាន់ (ធំ)",
       nameEnglish = "Knorr Chicken Seasoning (Large)",
       category = FoodCategory.SEASONING,
       priceKhr = 15500,
       unit = "១ កញ្ចប់ធំ",
       farmSourceKhmer = "ផលិតផល Knorr",
-      descriptionKhmer = "ម្សៅស៊ុបខ្នររសជាតិមាន់ កញ្ចប់ធំ សម្រាប់ចម្អិនម្ហូបប្រចាំថ្ងៃ។"
+      descriptionKhmer = "ម្សៅស៊ុបខ្នរសាច់មាន់ កញ្ចប់ធំ សម្រាប់ចម្អិនម្ហូបប្រចាំថ្ងៃ។"
     ),
     FoodProduct(
       id = 535,
@@ -1310,23 +1351,23 @@ object ArdbData {
     ),
     FoodProduct(
       id = 540,
-      nameKhmer = "មីសួរសញ្ញាកែវ",
-      nameEnglish = "Glass Brand Vermicelli / Glass Noodles",
+      nameKhmer = "មីសួរសញ្ញាពែង",
+      nameEnglish = "Cup Brand Vermicelli / Glass Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 1200,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "សិប្បកម្មមីសួរ",
-      descriptionKhmer = "មីសួរសញ្ញាកែវ សរសៃថ្លាស្វិត សម្រាប់ស្លស៊ុប ឬឆាមីសួរ។"
+      descriptionKhmer = "មីសួរសញ្ញាពែង សរសៃថ្លាស្វិត សម្រាប់ស្លស៊ុប ឬឆាមីសួរ។"
     ),
     FoodProduct(
       id = 541,
-      nameKhmer = "ការីធម្មជាតិរសជាតិសមុទ្រ",
-      nameEnglish = "Natural Seafood Curry Paste",
+      nameKhmer = "កាពិធម្មជាតិសមុទ្ររាម",
+      nameEnglish = "Ream Natural Sea Shrimp Paste (Kapi)",
       category = FoodCategory.SEASONING,
       priceKhr = 6000,
-      unit = "១ កញ្ចប់",
-      farmSourceKhmer = "សិប្បកម្មគ្រឿងការីធម្មជាតិ",
-      descriptionKhmer = "គ្រឿងការីធម្មជាតិរសជាតិសមុទ្រ ឈ្ងុយគ្រឿងទេសដើម។"
+      unit = "១ កំប៉ុង",
+      farmSourceKhmer = "សិប្បកម្មកាពិធម្មជាតិសមុទ្ររាម",
+      descriptionKhmer = "កាពិធម្មជាតិសមុទ្ររាម ឈ្ងុយប្រហើរ សម្រាប់បុកទឹកគ្រឿង ឬឆាកាពិ។"
     ),
     FoodProduct(
       id = 542,
@@ -1340,83 +1381,83 @@ object ArdbData {
     ),
     FoodProduct(
       id = 543,
-      nameKhmer = "ស្ករសរឌីរ៉ាល់",
+      nameKhmer = "ស្ករសរឪរ៉ាល់",
       nameEnglish = "D-Ral Pure Sugar",
       category = FoodCategory.SEASONING,
       priceKhr = 9000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "ផលិតផលស្តង់ដារ",
-      descriptionKhmer = "ស្ករសរឌីរ៉ាល់ សុទ្ធស្អាតគុណភាពខ្ពស់។"
+      descriptionKhmer = "ស្ករសរឪរ៉ាល់ សុទ្ធស្អាតគុណភាពខ្ពស់។"
     ),
     FoodProduct(
       id = 544,
-      nameKhmer = "ឆ្អឹងជំនីជ្រូក អូម៉ាមី",
-      nameEnglish = "Omami Pork Ribs Instant Noodles",
+      nameKhmer = "ឆ្អឹងជំនីជ្រូក អូម៉ាឈី",
+      nameEnglish = "Omachi Pork Ribs Instant Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 3500,
       unit = "១ កញ្ចប់",
-      farmSourceKhmer = "ផលិតផល Omami",
-      descriptionKhmer = "មីអូម៉ាមីរសជាតិឆ្អឹងជំនីជ្រូក ទឹកស៊ុបផ្អែមឈ្ងុយឆ្ងាញ់។"
+      farmSourceKhmer = "ផលិតផល Omachi",
+      descriptionKhmer = "មីអូម៉ាឈីរសជាតិឆ្អឹងជំនីជ្រូក ទឹកស៊ុបផ្អែមឈ្ងុយឆ្ងាញ់។"
     ),
     FoodProduct(
       id = 545,
-      nameKhmer = "មីអូម៉ាមី រសជាតិក្ដាម",
-      nameEnglish = "Omami Crab Flavor Noodles",
+      nameKhmer = "មីអូម៉ាឈី រស់ជាតិបង្គា",
+      nameEnglish = "Omachi Shrimp Flavor Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 3500,
       unit = "១ កញ្ចប់",
-      farmSourceKhmer = "ផលិតផល Omami",
-      descriptionKhmer = "មីអូម៉ាមីរសជាតិក្ដាម ក្លិនឈ្ងុយក្ដាមសមុទ្រ។"
+      farmSourceKhmer = "ផលិតផល Omachi",
+      descriptionKhmer = "មីអូម៉ាឈីរស់ជាតិបង្គា ក្លិនឈ្ងុយបង្គាសមុទ្រ។"
     ),
     FoodProduct(
       id = 546,
-      nameKhmer = "មីអូម៉ាមី រសជាតិសាច់គោ",
-      nameEnglish = "Omami Beef Flavor Noodles",
+      nameKhmer = "មីអូម៉ាឈី រស់ជាតិសាច់គោ",
+      nameEnglish = "Omachi Beef Flavor Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 3500,
       unit = "១ កញ្ចប់",
-      farmSourceKhmer = "ផលិតផល Omami",
-      descriptionKhmer = "មីអូម៉ាមីរសជាតិសាច់គោ ទឹកស៊ុបដិតឈ្ងុយ។"
+      farmSourceKhmer = "ផលិតផល Omachi",
+      descriptionKhmer = "មីអូម៉ាឈីរស់ជាតិសាច់គោ ទឹកស៊ុបដិតឈ្ងុយ។"
     ),
     FoodProduct(
       id = 547,
-      nameKhmer = "មីគោក រសជាតិហឹរខ្មៅ",
+      nameKhmer = "មីគោក រស់ជាតិហិលខ្មៅ",
       nameEnglish = "Spicy Black Stir-Fried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 7500,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិហឹរខ្មៅ ហឹរខ្លាំងជក់ចិត្ត។"
+      descriptionKhmer = "មីគោក រស់ជាតិហិលខ្មៅ ហិលខ្លាំងជក់ចិត្ត។"
     ),
     FoodProduct(
       id = 548,
-      nameKhmer = "មីគោក រសជាតិការី",
-      nameEnglish = "Curry Stir-Fried Noodles",
+      nameKhmer = "មីគោក រស់ជាតិឈិស",
+      nameEnglish = "Cheese Flavor Stir-Fried Noodles 7500",
       category = FoodCategory.SEASONING,
       priceKhr = 7500,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិការី ក្លិនឈ្ងុយការីកូរ៉េ។"
+      descriptionKhmer = "មីគោក រស់ជាតិឈិស ក្លិនឈ្ងុយឈីសកូរ៉េ។"
     ),
     FoodProduct(
       id = 549,
-      nameKhmer = "មីគោក រសជាតិហឹរ",
+      nameKhmer = "មីគោក រស់ជាតិហិល",
       nameEnglish = "Spicy Hot Stir-Fried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 7500,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិហឹរ កម្រិតហឹរខ្លាំង។"
+      descriptionKhmer = "មីគោក រស់ជាតិហិល កម្រិតហិលខ្លាំង។"
     ),
     FoodProduct(
       id = 550,
-      nameKhmer = "មីគោក រសជាតិត្រីក្ដៅ",
-      nameEnglish = "Hot Fish Stir-Fried Noodles",
+      nameKhmer = "មីគោក រស់ជាតិគ្រីមឈីស",
+      nameEnglish = "Cream Cheese Stir-Fried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 7500,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិត្រីក្ដៅ រសជាតិប្លែកឆ្ងាញ់។"
+      descriptionKhmer = "មីគោក រស់ជាតិគ្រីមឈីស រសជាតិប្លែកឆ្ងាញ់។"
     ),
     FoodProduct(
       id = 551,
@@ -1426,57 +1467,57 @@ object ArdbData {
       priceKhr = 5000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិមាន់ឈីស ឈ្ងុយខ្ទិះឈីសទន់។"
+      descriptionKhmer = "មីគោក សាច់មាន់ឈីស ឈ្ងុយខ្ទិះឈីសទន់។"
     ),
     FoodProduct(
       id = 552,
-      nameKhmer = "មីគោក រសជាតិឈីស",
+      nameKhmer = "មីគោក រស់ជាតិឈីស",
       nameEnglish = "Cheese Flavor Stir-Fried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 5000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិឈីសសុទ្ធ ឆ្ងាញ់ប្លែកមាត់។"
+      descriptionKhmer = "មីគោក រស់ជាតិឈីសសុទ្ធ ឆ្ងាញ់ប្លែកមាត់។"
     ),
     FoodProduct(
       id = 553,
-      nameKhmer = "មីគោក រសជាតិ J JaJang",
+      nameKhmer = "មីគោក រស់ជាតិ J JaJang",
       nameEnglish = "J JaJang Black Bean Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 5000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិចាចាង សណ្ដែកខ្មៅកូរ៉េដើម។"
+      descriptionKhmer = "មីគោក រស់ជាតិចាចាង សណ្ដែកខ្មៅកូរ៉េដើម។"
     ),
     FoodProduct(
       id = 554,
-      nameKhmer = "មីគោក រសជាតិដើមខ្មៅ",
+      nameKhmer = "មីគោក រស់ជាតិដើមខ្មៅ",
       nameEnglish = "Original Black Stir-Fried Noodles",
       category = FoodCategory.SEASONING,
       priceKhr = 5000,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "មីគោកកូរ៉េ",
-      descriptionKhmer = "មីគោករសជាតិដើមខ្មៅ រសជាតិឆ្ងាញ់ប្រពៃណី។"
+      descriptionKhmer = "មីគោក រស់ជាតិដើមខ្មៅ រសជាតិឆ្ងាញ់ប្រពៃណី។"
     ),
     FoodProduct(
       id = 555,
-      nameKhmer = "មីគោក Indomie រសជាតិដើម",
+      nameKhmer = "មីគោក Indomie រស់ជាតិដើម",
       nameEnglish = "Indomie Mi Goreng Original",
       category = FoodCategory.SEASONING,
       priceKhr = 1200,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "ផលិតផល Indomie",
-      descriptionKhmer = "មីគោក Indomie រសជាតិដើម ឈ្ងុយខ្ទឹមបំពង និងប្រេងពិសេស។"
+      descriptionKhmer = "មីគោក Indomie រស់ជាតិដើម ឈ្ងុយខ្ទឹមបំពង និងប្រេងពិសេស។"
     ),
     FoodProduct(
       id = 556,
-      nameKhmer = "មីគោក Indomie រសជាតិហឹរ",
+      nameKhmer = "មីគោក Indomie រស់ជាតិហិល",
       nameEnglish = "Indomie Mi Goreng Spicy Hot",
       category = FoodCategory.SEASONING,
       priceKhr = 1200,
       unit = "១ កញ្ចប់",
       farmSourceKhmer = "ផលិតផល Indomie",
-      descriptionKhmer = "មីគោក Indomie រសជាតិហឹរ ឆ្ងាញ់ហឹរជាប់ចិត្ត។"
+      descriptionKhmer = "មីគោក Indomie រស់ជាតិហិល ឆ្ងាញ់ហិលជាប់ចិត្ត។"
     )
   )
 
