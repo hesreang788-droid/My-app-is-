@@ -1,0 +1,356 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Security Primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Validation Helpers
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 50)) &&
+             (!('address' in data) || (data.address is string && data.address.size() <= 250)) &&
+             (!('nickname' in data) || (data.nickname is string && data.nickname.size() <= 50)) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 100)) &&
+             (!('role' in data) || (data.role is string && data.role.size() <= 50)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidOrderStatus(status) {
+      return status in ['CONFIRMED', 'PACKING', 'DRIVER_ASSIGNED', 'ON_THE_WAY', 'ARRIVED', 'DELIVERED', 'CANCELLED'];
+    }
+
+    function isValidIssueCategory(cat) {
+      return cat in ['MISSING_ITEM', 'DAMAGED_ITEM', 'WRONG_ITEM', 'LATE_DELIVERY', 'OTHER'];
+    }
+
+    function isValidOrder(data, userId, orderId) {
+      return data.orderId == orderId &&
+             isValidId(data.orderId) &&
+             data.userId == userId &&
+             data.customerName is string && data.customerName.size() > 0 && data.customerName.size() <= 100 &&
+             data.customerPhone is string && data.customerPhone.size() > 0 && data.customerPhone.size() <= 50 &&
+             data.totalAmountKhr is int && data.totalAmountKhr >= 0 &&
+             (!('discountKhr' in data) || (data.discountKhr is int && data.discountKhr >= 0)) &&
+             (!('promoCodeApplied' in data) || (data.promoCodeApplied is string && data.promoCodeApplied.size() <= 32)) &&
+             (!('deliveryAddress' in data) || (data.deliveryAddress is string && data.deliveryAddress.size() <= 300)) &&
+             (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 50)) &&
+             (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 80)) &&
+             (!('paymentVerified' in data) || data.paymentVerified is bool) &&
+             (!('orderDate' in data) || (data.orderDate is string && data.orderDate.size() <= 64)) &&
+             (!('itemCount' in data) || (data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 10000)) &&
+             (!('deliveryZone' in data) || (data.deliveryZone is string && data.deliveryZone.size() <= 32)) &&
+             (!('deliveryFeeKhr' in data) || (data.deliveryFeeKhr is int && data.deliveryFeeKhr >= 0)) &&
+             (!('items' in data) || (data.items is list && data.items.size() <= 100 && (data.items.size() == 0 || (data.items[0] is map && data.items[0].keys().hasAll(['productId', 'nameKhmer', 'nameEnglish', 'priceKhr', 'unit', 'quantity']) && data.items[0].keys().hasOnly(['productId', 'nameKhmer', 'nameEnglish', 'priceKhr', 'unit', 'quantity']) && data.items[0].productId is int && data.items[0].priceKhr is int && data.items[0].priceKhr >= 0 && data.items[0].quantity is int && data.items[0].quantity > 0)))) &&
+             (!('orderStatus' in data) || (data.orderStatus is string && isValidOrderStatus(data.orderStatus))) &&
+             (!('cancelReason' in data) || (data.cancelReason is string && data.cancelReason.size() <= 200)) &&
+             (!('driverProgress' in data) || (data.driverProgress is number && data.driverProgress >= 0 && data.driverProgress <= 1)) &&
+             (!('etaMinutes' in data) || (data.etaMinutes is int && data.etaMinutes >= 0 && data.etaMinutes <= 120)) &&
+             (!('deliveryPin' in data) || (data.deliveryPin is string && data.deliveryPin.matches('^[0-9]{4}$'))) &&
+             (!('pinVerified' in data) || data.pinVerified is bool) &&
+             (!('riderRating' in data) || (data.riderRating is int && data.riderRating >= 0 && data.riderRating <= 5)) &&
+             (!('riderFeedback' in data) || (data.riderFeedback is string && data.riderFeedback.size() <= 300)) &&
+             (!('issueCategory' in data) || (data.issueCategory is string && isValidIssueCategory(data.issueCategory))) &&
+             (!('issueNote' in data) || (data.issueNote is string && data.issueNote.size() <= 300)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function canUpdateOrder(data, prev) {
+      let keys = data.diff(prev).affectedKeys();
+      let prevStatus = ('orderStatus' in prev) ? prev.orderStatus : 'CONFIRMED';
+      let validUpdatedAt = !('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time);
+      return validUpdatedAt && (
+        // Action 1: Live fulfillment status & progress sync (locked once DELIVERED or CANCELLED)
+        (
+          !(prevStatus in ['DELIVERED', 'CANCELLED']) &&
+          keys.hasOnly(['orderStatus', 'driverProgress', 'etaMinutes', 'pinVerified', 'updatedAt']) &&
+          data.orderStatus is string && isValidOrderStatus(data.orderStatus) && data.orderStatus != 'CANCELLED' &&
+          (!('driverProgress' in data) || (data.driverProgress is number && data.driverProgress >= 0 && data.driverProgress <= 1)) &&
+          (!('etaMinutes' in data) || (data.etaMinutes is int && data.etaMinutes >= 0 && data.etaMinutes <= 120)) &&
+          (!('pinVerified' in data) || data.pinVerified is bool)
+        ) ||
+        // Action 2: Post-delivery rider rating & feedback (only after DELIVERED)
+        (
+          prevStatus == 'DELIVERED' &&
+          keys.hasOnly(['riderRating', 'riderFeedback', 'updatedAt']) &&
+          data.riderRating is int && data.riderRating >= 1 && data.riderRating <= 5 &&
+          (!('riderFeedback' in data) || (data.riderFeedback is string && data.riderFeedback.size() <= 300))
+        ) ||
+        // Action 3: Cancel pending order (only while CONFIRMED or PACKING)
+        (
+          prevStatus in ['CONFIRMED', 'PACKING'] &&
+          keys.hasOnly(['orderStatus', 'cancelReason', 'driverProgress', 'etaMinutes', 'updatedAt']) &&
+          data.orderStatus == 'CANCELLED' &&
+          (!('cancelReason' in data) || (data.cancelReason is string && data.cancelReason.size() <= 200)) &&
+          (!('driverProgress' in data) || (data.driverProgress is number && data.driverProgress >= 0 && data.driverProgress <= 1)) &&
+          (!('etaMinutes' in data) || (data.etaMinutes is int && data.etaMinutes >= 0 && data.etaMinutes <= 120))
+        ) ||
+        // Action 4: Submit KHQR payment transfer reference (while order is not CANCELLED)
+        (
+          prevStatus != 'CANCELLED' &&
+          keys.hasOnly(['paymentReference', 'paymentVerified', 'updatedAt']) &&
+          data.paymentVerified is bool &&
+          (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 80))
+        ) ||
+        // Action 5: Post-delivery issue report (only after DELIVERED)
+        (
+          prevStatus == 'DELIVERED' &&
+          keys.hasOnly(['issueCategory', 'issueNote', 'updatedAt']) &&
+          data.issueCategory is string && isValidIssueCategory(data.issueCategory) &&
+          (!('issueNote' in data) || (data.issueNote is string && data.issueNote.size() <= 300))
+        )
+      );
+    }
+
+    function isValidSavedAddress(data, userId, addressId) {
+      return data.addressId == addressId &&
+             isValidId(data.addressId) &&
+             data.userId == userId &&
+             data.label is string && data.label.size() > 0 && data.label.size() <= 40 &&
+             data.recipientName is string && data.recipientName.size() > 0 && data.recipientName.size() <= 100 &&
+             data.phone is string && data.phone.size() > 0 && data.phone.size() <= 50 &&
+             data.zoneId in ['PP_INNER', 'PP_OUTER', 'KANDAL', 'PROVINCE'] &&
+             data.streetAddress is string && data.streetAddress.size() > 0 && data.streetAddress.size() <= 300 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+             (!('isDefault' in data) || data.isDefault is bool) &&
+             (!('latitude' in data) || (data.latitude is number && data.latitude >= -90 && data.latitude <= 90)) &&
+             (!('longitude' in data) || (data.longitude is number && data.longitude >= -180 && data.longitude <= 180)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidCart(data, userId) {
+      return data.userId == userId &&
+             data.items is list && data.items.size() <= 100 &&
+             (data.items.size() == 0 || (
+               data.items[0] is map &&
+               data.items[0].keys().hasAll(['productId', 'quantity']) &&
+               data.items[0].keys().hasOnly(['productId', 'quantity']) &&
+               data.items[0].productId is int && data.items[0].productId > 0 &&
+               data.items[0].quantity is int && data.items[0].quantity > 0 && data.items[0].quantity <= 999
+             )) &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidFavorite(data, userId, favId) {
+      return data.favId == favId &&
+             isValidId(data.favId) &&
+             data.userId == userId &&
+             data.targetType in ['PRODUCT', 'SHOP'] &&
+             data.targetId is string && data.targetId.size() > 0 && data.targetId.size() <= 64 &&
+             (!('title' in data) || (data.title is string && data.title.size() <= 150)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidOrderMessage(data, userId, messageId) {
+      return data.messageId == messageId &&
+             isValidId(data.messageId) &&
+             data.userId == userId &&
+             data.senderName is string && data.senderName.size() > 0 && data.senderName.size() <= 100 &&
+             data.senderRole in ['CUSTOMER', 'DRIVER'] &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidNotification(data, userId, notificationId) {
+      return data.notificationId == notificationId &&
+             isValidId(data.notificationId) &&
+             data.userId == userId &&
+             (!('titleKh' in data) || (data.titleKh is string && data.titleKh.size() <= 140)) &&
+             data.titleEn is string && data.titleEn.size() > 0 && data.titleEn.size() <= 140 &&
+             (!('titleZh' in data) || (data.titleZh is string && data.titleZh.size() <= 140)) &&
+             (!('bodyKh' in data) || (data.bodyKh is string && data.bodyKh.size() <= 320)) &&
+             data.bodyEn is string && data.bodyEn.size() > 0 && data.bodyEn.size() <= 320 &&
+             (!('bodyZh' in data) || (data.bodyZh is string && data.bodyZh.size() <= 320)) &&
+             data.type in ['ORDER', 'PROMO', 'SYSTEM'] &&
+             (!('relatedOrderId' in data) || (data.relatedOrderId is string && data.relatedOrderId.size() <= 128)) &&
+             data.isRead is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // Public Produce Catalog & Live Stock/Price Overrides
+    match /products/{productId} {
+      allow get, list: if true;
+      allow write: if false;
+    }
+
+    // User Profile Document
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll(['userId', 'name', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'phone', 'address', 'nickname', 'email', 'role', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'address', 'nickname', 'email', 'role', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Persistent Shopping Cart Snapshot
+      match /cart/{cartId} {
+        allow get: if isOwner(userId) && isValidId(userId) && cartId == 'current';
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         cartId == 'current' &&
+                         incoming().keys().hasAll(['userId', 'items', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'items', 'updatedAt']) &&
+                         isValidCart(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         cartId == 'current' &&
+                         incoming().userId == existing().userId &&
+                         isValidCart(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['items', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && cartId == 'current';
+      }
+
+      // User Favorites (Bookmarked Products & Partner Shops)
+      match /favorites/{favId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(favId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(favId) &&
+                         incoming().keys().hasAll(['favId', 'userId', 'targetType', 'targetId', 'createdAt']) &&
+                         incoming().keys().hasOnly(['favId', 'userId', 'targetType', 'targetId', 'title', 'createdAt']) &&
+                         isValidFavorite(incoming(), userId, favId);
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(favId);
+      }
+
+      // Dynamic Per-User Notifications Feed
+      match /notifications/{notificationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(notificationId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(notificationId) &&
+                         incoming().keys().hasAll(['notificationId', 'userId', 'titleEn', 'bodyEn', 'type', 'isRead', 'createdAt']) &&
+                         incoming().keys().hasOnly(['notificationId', 'userId', 'titleKh', 'titleEn', 'titleZh', 'bodyKh', 'bodyEn', 'bodyZh', 'type', 'relatedOrderId', 'isRead', 'createdAt']) &&
+                         isValidNotification(incoming(), userId, notificationId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(notificationId) &&
+                         incoming().notificationId == existing().notificationId &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidNotification(incoming(), userId, notificationId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(notificationId);
+      }
+
+      // User Orders: immutable financial receipt + controlled live fulfillment, cancellation, KHQR verification, rating & issue actions
+      match /orders/{orderId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(orderId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(orderId) &&
+                         incoming().keys().hasAll(['orderId', 'userId', 'customerName', 'customerPhone', 'totalAmountKhr', 'createdAt']) &&
+                         incoming().keys().hasOnly([
+                           'orderId', 'userId', 'customerName', 'customerPhone', 'deliveryAddress',
+                           'totalAmountKhr', 'discountKhr', 'promoCodeApplied', 'paymentMethod',
+                           'paymentReference', 'paymentVerified',
+                           'orderDate', 'itemCount', 'deliveryZone', 'deliveryFeeKhr', 'items',
+                           'orderStatus', 'cancelReason', 'driverProgress', 'etaMinutes', 'deliveryPin', 'pinVerified',
+                           'riderRating', 'riderFeedback', 'issueCategory', 'issueNote', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidOrder(incoming(), userId, orderId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(orderId) &&
+                         canUpdateOrder(incoming(), existing());
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(orderId);
+
+        // Real-Time Order Delivery Chat Messages
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(userId) && isValidId(orderId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(userId) && isValidId(orderId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(userId) &&
+                           isValidId(orderId) &&
+                           isValidId(messageId) &&
+                           incoming().keys().hasAll(['messageId', 'userId', 'senderName', 'senderRole', 'text', 'createdAt']) &&
+                           incoming().keys().hasOnly(['messageId', 'userId', 'senderName', 'senderRole', 'text', 'createdAt']) &&
+                           isValidOrderMessage(incoming(), userId, messageId);
+
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(userId) && isValidId(orderId) && isValidId(messageId);
+        }
+      }
+
+      // Saved Delivery Addresses (with optional GPS coordinates)
+      match /addresses/{addressId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(addressId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(addressId) &&
+                         incoming().keys().hasAll(['addressId', 'userId', 'label', 'recipientName', 'phone', 'zoneId', 'streetAddress', 'createdAt']) &&
+                         incoming().keys().hasOnly(['addressId', 'userId', 'label', 'recipientName', 'phone', 'zoneId', 'streetAddress', 'note', 'isDefault', 'latitude', 'longitude', 'createdAt', 'updatedAt']) &&
+                         isValidSavedAddress(incoming(), userId, addressId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(addressId) &&
+                         incoming().addressId == existing().addressId &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidSavedAddress(incoming(), userId, addressId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['label', 'recipientName', 'phone', 'zoneId', 'streetAddress', 'note', 'isDefault', 'latitude', 'longitude', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(addressId);
+      }
+    }
+  }
+}

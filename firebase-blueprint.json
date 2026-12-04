@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Safe agricultural food product and live stock/price override in store catalog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Numeric product ID" },
+        "nameKhmer": { "type": "string", "description": "Khmer product name" },
+        "nameEnglish": { "type": "string", "description": "English product name" },
+        "category": { "type": "string", "description": "Category enum string" },
+        "priceKhr": { "type": "number", "description": "Price in Khmer Riel" },
+        "unit": { "type": "string", "description": "Unit (kg, bottle, pack)" },
+        "inStock": { "type": "boolean", "description": "Live stock availability flag" }
+      },
+      "required": ["id", "nameKhmer", "category", "priceKhr"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and contact details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "User display name" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "address": { "type": "string", "description": "Delivery address" },
+        "nickname": { "type": "string", "description": "Display nickname" },
+        "email": { "type": "string", "description": "Google account email" },
+        "role": { "type": "string", "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "createdAt"]
+    },
+    "CartSnapshot": {
+      "title": "CartSnapshot",
+      "description": "Persistent shopping cart snapshot synced per authenticated user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user's Firebase UID" },
+        "items": { "type": "array", "description": "Cart line entries with productId and quantity (max 100)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last cart mutation via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "FavoriteEntry": {
+      "title": "FavoriteEntry",
+      "description": "User bookmarked product or partner shop for quick repeat shopping",
+      "type": "object",
+      "properties": {
+        "favId": { "type": "string", "description": "Deterministic favorite ID (product_<id> or shop_<id>)" },
+        "userId": { "type": "string", "description": "Owner user's Firebase UID" },
+        "targetType": { "type": "string", "enum": ["PRODUCT", "SHOP"], "description": "Whether favorite is a product or shop" },
+        "targetId": { "type": "string", "description": "Product numeric ID string or shop ID" },
+        "title": { "type": "string", "description": "Display label for quick reference" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Bookmark creation via FieldValue.serverTimestamp()" }
+      },
+      "required": ["favId", "userId", "targetType", "targetId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with immutable receipt totals, live delivery status sync, KHQR receipt verification, cancellation, issue reporting, and post-delivery rating",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "description": "Unique order receipt ID" },
+        "userId": { "type": "string", "description": "Ordering user's UID" },
+        "customerName": { "type": "string", "description": "Customer recipient name" },
+        "customerPhone": { "type": "string", "description": "Delivery phone number" },
+        "deliveryAddress": { "type": "string", "description": "Delivery address" },
+        "totalAmountKhr": { "type": "number", "description": "Total order amount in Riel (immutable)" },
+        "discountKhr": { "type": "number", "description": "Applied discount in Riel (immutable)" },
+        "promoCodeApplied": { "type": "string", "description": "Promo code applied to order (immutable)" },
+        "paymentMethod": { "type": "string", "description": "Payment method (ABA, ACLEDA, Wing, Cash)" },
+        "paymentReference": { "type": "string", "description": "KHQR bank transfer reference code or receipt confirmation ID" },
+        "paymentVerified": { "type": "boolean", "description": "Whether KHQR payment reference/receipt was submitted" },
+        "orderDate": { "type": "string", "description": "Formatted real order timestamp string" },
+        "itemCount": { "type": "number", "description": "Total unit quantity ordered" },
+        "items": { "type": "array", "description": "Serialized line items ordered (productId, nameKhmer, nameEnglish, priceKhr, unit, quantity)" },
+        "deliveryZone": { "type": "string", "description": "Cambodian delivery zone identifier (PP_INNER, PP_OUTER, KANDAL, PROVINCE)" },
+        "deliveryFeeKhr": { "type": "number", "description": "Calculated delivery fee in Khmer Riel (immutable)" },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["CONFIRMED", "PACKING", "DRIVER_ASSIGNED", "ON_THE_WAY", "ARRIVED", "DELIVERED", "CANCELLED"],
+          "description": "Real-time Grab-style delivery stage or cancelled terminal state"
+        },
+        "cancelReason": { "type": "string", "description": "Optional customer cancellation reason (max 200 chars)" },
+        "driverProgress": { "type": "number", "description": "Normalized delivery route progress from 0.0 to 1.0" },
+        "etaMinutes": { "type": "number", "description": "Estimated minutes remaining until arrival (0..120)" },
+        "deliveryPin": { "type": "string", "description": "4-digit delivery handover verification PIN (immutable)" },
+        "pinVerified": { "type": "boolean", "description": "Whether the rider verified the 4-digit delivery PIN" },
+        "riderRating": { "type": "number", "description": "Customer post-delivery rider rating (0 unrated, or 1..5)" },
+        "riderFeedback": { "type": "string", "description": "Optional post-delivery feedback tags and note (max 300 chars)" },
+        "issueCategory": { "type": "string", "description": "Post-delivery issue category (MISSING_ITEM, DAMAGED_ITEM, WRONG_ITEM, LATE_DELIVERY, OTHER)" },
+        "issueNote": { "type": "string", "description": "Post-delivery issue report details (max 300 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Order creation timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last fulfillment, cancellation, or rating update via FieldValue.serverTimestamp()" }
+      },
+      "required": ["orderId", "userId", "customerName", "customerPhone", "totalAmountKhr", "createdAt"]
+    },
+    "OrderMessage": {
+      "title": "OrderMessage",
+      "description": "Real-time delivery chat message tied to a specific customer order",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "description": "Unique message document ID" },
+        "userId": { "type": "string", "description": "Owner user's Firebase UID" },
+        "senderName": { "type": "string", "description": "Display name of sender" },
+        "senderRole": { "type": "string", "enum": ["CUSTOMER", "DRIVER"], "description": "Sender role in order chat" },
+        "text": { "type": "string", "description": "Message body (1..500 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Message creation via FieldValue.serverTimestamp()" }
+      },
+      "required": ["messageId", "userId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Dynamic trilingual notification feed item for orders, promos, and system alerts",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "description": "Unique notification ID" },
+        "userId": { "type": "string", "description": "Owner user's Firebase UID" },
+        "titleKh": { "type": "string", "description": "Khmer notification title" },
+        "titleEn": { "type": "string", "description": "English notification title" },
+        "titleZh": { "type": "string", "description": "Chinese notification title" },
+        "bodyKh": { "type": "string", "description": "Khmer notification body" },
+        "bodyEn": { "type": "string", "description": "English notification body" },
+        "bodyZh": { "type": "string", "description": "Chinese notification body" },
+        "type": { "type": "string", "enum": ["ORDER", "PROMO", "SYSTEM"], "description": "Notification category" },
+        "relatedOrderId": { "type": "string", "description": "Optional order ID to open on click" },
+        "isRead": { "type": "boolean", "description": "Whether the user has read the notification" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Notification timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["notificationId", "userId", "titleEn", "bodyEn", "type", "isRead", "createdAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "User saved Cambodian delivery address with delivery zone and optional GPS coordinates",
+      "type": "object",
+      "properties": {
+        "addressId": { "type": "string", "description": "Unique saved address document ID" },
+        "userId": { "type": "string", "description": "Owner user's Firebase UID" },
+        "label": { "type": "string", "description": "Address label such as Home, Work, or Other" },
+        "recipientName": { "type": "string", "description": "Recipient full name" },
+        "phone": { "type": "string", "description": "Recipient contact phone number" },
+        "zoneId": { "type": "string", "description": "Delivery zone enum ID (PP_INNER, PP_OUTER, KANDAL, PROVINCE)" },
+        "streetAddress": { "type": "string", "description": "Street, house number, Sangkat/Khan or province details" },
+        "note": { "type": "string", "description": "Optional rider delivery instructions" },
+        "isDefault": { "type": "boolean", "description": "Whether this is the default checkout address" },
+        "latitude": { "type": "number", "description": "Optional GPS latitude (-90..90)" },
+        "longitude": { "type": "number", "description": "Optional GPS longitude (-180..180)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["addressId", "userId", "label", "recipientName", "phone", "zoneId", "streetAddress", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Public catalog and live stock/price overrides for fresh produce and partner items"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private authenticated user profile"
+    },
+    "/users/{userId}/cart/{cartId}": {
+      "schema": "CartSnapshot",
+      "description": "Persistent shopping cart snapshot for the authenticated user"
+    },
+    "/users/{userId}/favorites/{favId}": {
+      "schema": "FavoriteEntry",
+      "description": "User bookmarked products and partner shops"
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer order history, live fulfillment tracking, KHQR receipt verification, cancellation, issue reporting, and rider ratings"
+    },
+    "/users/{userId}/orders/{orderId}/messages/{messageId}": {
+      "schema": "OrderMessage",
+      "description": "Real-time delivery chat messages for a customer order"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "UserNotification",
+      "description": "Dynamic per-user notification feed synced with order lifecycle and promos"
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": "SavedAddress",
+      "description": "User saved Cambodian delivery addresses with optional GPS coordinates"
+    }
+  }
+}

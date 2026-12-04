@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "462638422127",
+    "project_id": "safekhmervegetables",
+    "storage_bucket": "safekhmervegetables.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:462638422127:android:dc3409d343cc48193c559a",
+        "android_client_info": {
+          "package_name": "com.aistudio.ardbagri.kxmpzq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALT26Kk_rGh9kmMHAmLVvFJziE_GElW9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
